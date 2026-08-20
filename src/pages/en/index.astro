@@ -2,9 +2,8 @@
 import HomeLayout from '../../layouts/HomeLayout.astro';
 
 const nav = [
-  { label: 'Notes', href: '/notes/en/' },
+  { label: 'Notes', href: '/en/notes/' },
   { label: 'Direction', href: '#direction' },
-  { label: 'Now', href: '#now' },
   { label: 'Contact', href: '#contact' },
 ];
 ---
@@ -27,7 +26,7 @@ const nav = [
         challenges, and maintaining bilingual notes for Indonesian readers.
       </p>
       <div class="hero-actions">
-        <a class="button primary" href="/notes/en/">Open notes</a>
+        <a class="button primary" href="/en/notes/">Open notes</a>
         <a class="button ghost" href="https://github.com/ji4xuu">GitHub</a>
       </div>
     </section>
@@ -44,11 +43,11 @@ const nav = [
       </article>
       <article class="panel span-5">
         <p class="panel-label">Output</p>
-        <ul class="clean-list">
-          <li>Notes</li>
-          <li>Implementations</li>
-          <li>Crypto CTF writeups</li>
-          <li>Paper/research logs</li>
+        <ul class="clean-list link-list">
+          <li><a href="/en/notes/">Notes</a></li>
+          <li><a href="/en/notes/engineering/">Engineering notes</a></li>
+          <li><a href="/en/notes/ctf/crypto-writeups/">Crypto CTF writeups</a></li>
+          <li><a href="/en/notes/crypto/roadmap/">Research direction</a></li>
         </ul>
       </article>
       <article class="panel span-4">
@@ -65,26 +64,12 @@ const nav = [
       </article>
     </section>
 
-    <section class="section-row" id="now">
-      <div>
-        <p class="kicker">Now</p>
-        <h2>What I am building.</h2>
-      </div>
-      <div class="news-list">
-        <a href="/notes/en/crypto/roadmap/">Applied cryptography roadmap</a>
-        <a href="/notes/en/crypto/foundations/">Foundations: from math to primitives</a>
-        <a href="/notes/en/ctf/12-month-plan/">Crypto CTF 12-month plan</a>
-      </div>
-    </section>
-
-    <section class="section-row compact" id="contact">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2>For crypto, notes, or research-direction discussions.</h2>
-      </div>
+    <section class="contact-strip" id="contact" aria-label="Contact links">
+      <p class="kicker">Contact</p>
       <div class="contact-links">
-        <a href="mailto:allifqalbiy@gmail.com">allifqalbiy@gmail.com</a>
+        <a href="mailto:allifqalbiy@gmail.com">Email</a>
         <a href="https://github.com/ji4xuu">github.com/ji4xuu</a>
+        <a href="https://www.linkedin.com/in/muhammad-allif-qalbiy-9a7034202/">LinkedIn</a>
       </div>
     </section>
   </main>
