@@ -1,25 +1,28 @@
 # Cryptography & Math Digital Garden
 
-This repository contains the source for my personal mdBook site:
+This repository contains the source for my personal website and notes:
 
 > Mathematics x Cryptography x Software Engineering x Adversarial Security
 
-The site is a professional learning log and public knowledge base for my path toward applied cryptography, cryptography security research, and research engineering. It is designed to grow through public artifacts: notes, implementations, attacks, CTF writeups, reading logs, and research-oriented projects.
+The root site is a custom static landing page. The long-form notes are built with mdBook and deployed under `/notes/`.
 
-## Content Direction
+## Structure
 
-- Applied cryptography notes in parallel Indonesian and English sections.
-- Mathematics journey covering abstract algebra and linear algebra.
-- Engineering journey across C, C++, SageMath, and Rust.
-- Curated CTF crypto writeups as an adversarial cryptography lab.
-- A compact market watch for cryptography security and engineering roles.
+- `web/`: custom landing page source for `/`.
+- `src/`: mdBook source for `/notes/`.
+- `theme/`: mdBook CSS and JavaScript.
+- `.github/workflows/mdbook.yml`: GitHub Pages deployment workflow.
 
 ## Local Development
 
-Install [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html), then run:
+Install [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html), then build the same output shape used by GitHub Pages:
 
 ```bash
-mdbook serve --open
+rm -rf site
+mkdir -p site
+cp -R web/. site/
+mdbook build --dest-dir site/notes
+python3 -m http.server 8000 -d site
 ```
 
-The site deploys to GitHub Pages through the workflow in `.github/workflows/mdbook.yml`.
+Then open `http://localhost:8000`.

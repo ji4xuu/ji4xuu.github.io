@@ -1,41 +1,22 @@
-# Welcome
+# Notes Home
 
-This is my personal cryptography and mathematics digital garden.
+This is the long-form notes area for Ji4xuu's cryptography learning archive.
 
-I am building a focused public record around one trajectory:
+The public landing page lives at [`/`](../). These notes live at `/notes/` and are organized in two parallel language tracks:
 
-> Mathematics x Cryptography x Software Engineering x Adversarial Security
+- [Indonesia](id/README.md)
+- [English](en/README.md)
 
-The goal is not to collect random credentials. The goal is to learn cryptography deeply enough that each topic can become a public artifact: mathematical notes, implementation details, attacks, CTF writeups, paper notes, or research prototypes.
+The notes are meant to grow slowly and seriously. A mature topic should eventually include mathematical context, implementation notes, attacks or failure modes, and references.
 
-## What This Site Is
+## Main Threads
 
-This site is about what I am learning, what I want to share, and how the pieces connect.
+- Applied cryptography.
+- Abstract algebra and linear algebra.
+- C, C++, SageMath, and Rust.
+- CTF crypto writeups as adversarial practice.
+- Market watch for applied cryptography and cryptographic security roles.
 
-- **Cryptography Notes**: bilingual Indonesian and English notes on applied cryptography.
-- **Mathematics Journey**: abstract algebra and linear algebra as foundations for modern cryptography.
-- **Engineering Journey**: C, C++, SageMath, and Rust as tools for implementing and testing ideas.
-- **CTF Journey**: curated crypto challenges used as an adversarial learning lab.
-- **Market Watch**: a compact view of companies and roles that shape the roadmap.
+## Status
 
-## Learning Model
-
-The pattern I want to follow is:
-
-```text
-theory -> intuition -> implementation -> attacks -> references -> notes
-```
-
-This keeps the site useful for two audiences at once: myself as a learning log, and other Indonesian learners who want a serious path into applied cryptography.
-
-## Current Direction
-
-My current hypothesis is to build a 12-18 month profile for applied cryptography, cryptography security research, or research engineering. The specialization is not locked yet. The common core is more important:
-
-- mathematical foundations;
-- core cryptographic constructions;
-- implementation skill;
-- adversarial reasoning;
-- public writing.
-
-Some role and industry details are marked `NEEDS CONFIRMATION` until I verify them against current job posts, research output, or hiring challenges.
+This is a V2 structure pass. Some pages are polished starting points, not final technical chapters.

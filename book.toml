@@ -1,15 +1,18 @@
 [book]
-authors = ["Cryptography Security Researcher"]
-language = "en"
+authors = ["Ji4xuu"]
+language = "id"
 multilingual = false
 src = "src"
-title = "Cryptography & Math Digital Garden"
+title = "Ji4xuu Notes"
 
 [output.html]
 mathjax-support = true
 additional-css = ["theme/custom.css"]
+additional-js = ["theme/language-switch.js"]
 default-theme = "light"
 preferred-dark-theme = "ayu"
+git-repository-url = "https://github.com/ji4xuu/ji4xuu.github.io"
+site-url = "/notes/"
 
 [output.html.fold]
 enable = true

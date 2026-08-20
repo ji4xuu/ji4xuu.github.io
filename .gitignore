@@ -1,4 +1,5 @@
 book/
+site/
 target/
 .DS_Store
 mdbook

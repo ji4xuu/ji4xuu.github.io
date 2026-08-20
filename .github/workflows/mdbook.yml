@@ -29,14 +29,19 @@ jobs:
           mkdir .mdbook-bin
           curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.4.40/mdbook-v0.4.40-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=./.mdbook-bin
           echo `pwd`/.mdbook-bin >> $GITHUB_PATH
-      - name: Build with mdBook
-        run: mdbook build
+      - name: Prepare site shell
+        run: |
+          rm -rf site
+          mkdir -p site
+          cp -R web/. site/
+      - name: Build notes with mdBook
+        run: mdbook build --dest-dir site/notes
       - name: Setup Pages
         uses: actions/configure-pages@v4
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./book
+          path: ./site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
