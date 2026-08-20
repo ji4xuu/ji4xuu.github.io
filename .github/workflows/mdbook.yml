@@ -1,4 +1,4 @@
-name: Deploy mdBook to GitHub Pages
+name: Deploy Astro to GitHub Pages
 
 on:
   push:
@@ -17,31 +17,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Install, build, and upload site
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
   deploy:
+    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install mdBook
-        run: |
-          mkdir .mdbook-bin
-          curl -sSL https://github.com/rust-lang/mdBook/releases/download/v0.4.40/mdbook-v0.4.40-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=./.mdbook-bin
-          echo `pwd`/.mdbook-bin >> $GITHUB_PATH
-      - name: Prepare site shell
-        run: |
-          rm -rf site
-          mkdir -p site
-          cp -R web/. site/
-      - name: Build notes with mdBook
-        run: mdbook build --dest-dir site/notes
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./site
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,91 @@
+---
+import HomeLayout from '../layouts/HomeLayout.astro';
+
+const nav = [
+  { label: 'Notes', href: '/notes/id/' },
+  { label: 'Arah', href: '#direction' },
+  { label: 'Now', href: '#now' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<HomeLayout
+  lang="id"
+  title="Ji4xuu | Applied Cryptography Notes"
+  description="Ji4xuu membangun catatan publik tentang mathematics, applied cryptography, engineering, dan adversarial security."
+  nav={nav}
+  alternateHref="/en/"
+  alternateLabel="EN"
+>
+  <main>
+    <section class="hero">
+      <p class="kicker">Mathematics / Cryptography / Engineering / CTF</p>
+      <h1>Hi, saya Ji4xuu.</h1>
+      <p class="lede">
+        Saya sedang membangun jalur belajar applied cryptography secara publik:
+        memahami matematikanya, menulis implementasi, memecahkan crypto
+        challenges, dan merapikan notes bilingual untuk pembaca Indonesia.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/notes/id/">Buka notes</a>
+        <a class="button ghost" href="https://github.com/ji4xuu">GitHub</a>
+      </div>
+    </section>
+
+    <section class="home-grid" id="direction" aria-label="Site direction">
+      <article class="panel span-7">
+        <p class="panel-label">Interest</p>
+        <h2>Applied cryptography sebagai common core.</h2>
+        <p>
+          Saya belum mengunci diri ke satu specialization. Untuk sekarang,
+          fokusnya adalah common core: math, crypto fundamentals, engineering,
+          dan adversarial thinking.
+        </p>
+      </article>
+      <article class="panel span-5">
+        <p class="panel-label">Output</p>
+        <ul class="clean-list">
+          <li>Notes</li>
+          <li>Implementations</li>
+          <li>CTF crypto writeups</li>
+          <li>Paper/research logs</li>
+        </ul>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Math</p>
+        <p>Abstract algebra dan linear algebra untuk finite fields, ECC, lattices, dan ZK.</p>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Engineering</p>
+        <p>C, C++, SageMath, dan Rust untuk menguji ide, bukan sekadar belajar syntax.</p>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Security</p>
+        <p>CTF crypto sebagai lab untuk melihat asumsi gagal dan bug implementasi.</p>
+      </article>
+    </section>
+
+    <section class="section-row" id="now">
+      <div>
+        <p class="kicker">Now</p>
+        <h2>Yang sedang dibangun.</h2>
+      </div>
+      <div class="news-list">
+        <a href="/notes/id/crypto/roadmap/">Roadmap applied cryptography</a>
+        <a href="/notes/id/crypto/foundations/">Foundations: dari math ke primitive</a>
+        <a href="/notes/id/ctf/12-month-plan/">CTF crypto 12-month plan</a>
+      </div>
+    </section>
+
+    <section class="section-row compact" id="contact">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>Untuk diskusi crypto, notes, atau research direction.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:allifqalbiy@gmail.com">allifqalbiy@gmail.com</a>
+        <a href="https://github.com/ji4xuu">github.com/ji4xuu</a>
+      </div>
+    </section>
+  </main>
+</HomeLayout>

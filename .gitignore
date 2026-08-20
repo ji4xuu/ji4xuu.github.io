@@ -1,5 +1,8 @@
 book/
 site/
+dist/
+node_modules/
+.astro/
 target/
 .DS_Store
 mdbook

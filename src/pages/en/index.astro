@@ -1,0 +1,91 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+
+const nav = [
+  { label: 'Notes', href: '/notes/en/' },
+  { label: 'Direction', href: '#direction' },
+  { label: 'Now', href: '#now' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<HomeLayout
+  lang="en"
+  title="Ji4xuu | Applied Cryptography Notes"
+  description="Ji4xuu builds public notes on mathematics, applied cryptography, engineering, and adversarial security."
+  nav={nav}
+  alternateHref="/"
+  alternateLabel="ID"
+>
+  <main>
+    <section class="hero">
+      <p class="kicker">Mathematics / Cryptography / Engineering / CTF</p>
+      <h1>Hi, I'm Ji4xuu.</h1>
+      <p class="lede">
+        I am building an applied cryptography learning path in public:
+        studying the mathematics, writing implementations, solving crypto
+        challenges, and maintaining bilingual notes for Indonesian readers.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="/notes/en/">Open notes</a>
+        <a class="button ghost" href="https://github.com/ji4xuu">GitHub</a>
+      </div>
+    </section>
+
+    <section class="home-grid" id="direction" aria-label="Site direction">
+      <article class="panel span-7">
+        <p class="panel-label">Interest</p>
+        <h2>Applied cryptography as the common core.</h2>
+        <p>
+          I am not locking into one specialization yet. For now, the focus is
+          the common core: mathematics, crypto fundamentals, engineering, and
+          adversarial thinking.
+        </p>
+      </article>
+      <article class="panel span-5">
+        <p class="panel-label">Output</p>
+        <ul class="clean-list">
+          <li>Notes</li>
+          <li>Implementations</li>
+          <li>Crypto CTF writeups</li>
+          <li>Paper/research logs</li>
+        </ul>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Math</p>
+        <p>Abstract algebra and linear algebra for finite fields, ECC, lattices, and ZK.</p>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Engineering</p>
+        <p>C, C++, SageMath, and Rust for testing ideas, not just learning syntax.</p>
+      </article>
+      <article class="panel span-4">
+        <p class="panel-label">Security</p>
+        <p>Crypto CTF as a lab for failed assumptions and implementation bugs.</p>
+      </article>
+    </section>
+
+    <section class="section-row" id="now">
+      <div>
+        <p class="kicker">Now</p>
+        <h2>What I am building.</h2>
+      </div>
+      <div class="news-list">
+        <a href="/notes/en/crypto/roadmap/">Applied cryptography roadmap</a>
+        <a href="/notes/en/crypto/foundations/">Foundations: from math to primitives</a>
+        <a href="/notes/en/ctf/12-month-plan/">Crypto CTF 12-month plan</a>
+      </div>
+    </section>
+
+    <section class="section-row compact" id="contact">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2>For crypto, notes, or research-direction discussions.</h2>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:allifqalbiy@gmail.com">allifqalbiy@gmail.com</a>
+        <a href="https://github.com/ji4xuu">github.com/ji4xuu</a>
+      </div>
+    </section>
+  </main>
+</HomeLayout>

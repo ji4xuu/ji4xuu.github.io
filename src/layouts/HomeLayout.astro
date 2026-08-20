@@ -1,0 +1,51 @@
+---
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+
+type NavItem = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  lang: 'id' | 'en';
+  title: string;
+  description: string;
+  nav: NavItem[];
+  alternateHref: string;
+  alternateLabel: string;
+};
+
+const { lang, title, description, nav, alternateHref, alternateLabel } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="site-orbit" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href={lang === 'id' ? '/' : '/en/'}>
+        <span class="brand-mark">J4</span>
+        <span>Ji4xuu</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+      <a class="lang-link" href={alternateHref}>{alternateLabel}</a>
+    </header>
+    <slot />
+  </body>
+</html>

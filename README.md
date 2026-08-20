@@ -4,25 +4,30 @@ This repository contains the source for my personal website and notes:
 
 > Mathematics x Cryptography x Software Engineering x Adversarial Security
 
-The root site is a custom static landing page. The long-form notes are built with mdBook and deployed under `/notes/`.
+The site is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). The homepage is a custom Astro page, while the long-form notes stay Markdown-first through Starlight.
 
 ## Structure
 
-- `web/`: custom landing page source for `/`.
-- `src/`: mdBook source for `/notes/`.
-- `theme/`: mdBook CSS and JavaScript.
-- `.github/workflows/mdbook.yml`: GitHub Pages deployment workflow.
+- `src/pages/`: custom homepage routes.
+- `src/content/docs/`: Markdown notes served by Starlight.
+- `src/styles/`: site and docs styling.
+- `public/`: static files copied into the production build.
+- `.github/workflows/mdbook.yml`: GitHub Pages deployment workflow. The filename is legacy; the workflow now builds Astro.
 
 ## Local Development
 
-Install [mdBook](https://rust-lang.github.io/mdBook/guide/installation.html), then build the same output shape used by GitHub Pages:
+Use Node 22, install dependencies, then run the Astro dev server:
 
 ```bash
-rm -rf site
-mkdir -p site
-cp -R web/. site/
-mdbook build --dest-dir site/notes
-python3 -m http.server 8000 -d site
+nvm install
+nvm use
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000`.
+Build and preview the production output:
+
+```bash
+npm run build
+npm run preview
+```
