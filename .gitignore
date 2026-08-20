@@ -1,8 +1,11 @@
-book/
-site/
-dist/
+# Dependencies
 node_modules/
+
+# Build output and framework cache
+dist/
 .astro/
+book/
+
+# Local tooling output
 target/
 .DS_Store
-mdbook
