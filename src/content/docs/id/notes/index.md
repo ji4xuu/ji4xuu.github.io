@@ -15,10 +15,16 @@ Saya memakai bagian ini untuk membangun resource yang serius tentang low-level s
 
 ## Supporting Foundations
 
-- [Foundations](foundations/): mathematics, systems programming, Python, dan SageMath.
+- [Fondasi](foundations/): mathematics, systems programming, Python, dan SageMath.
+
+## Practice / Integration
+
 - [CTF](ctf/): lab adversarial untuk practice dan integrasi tiga pillar.
-- [Projects](projects/): bukti kerja yang benar-benar diimplementasikan, direverse, diexploit, disolve, atau didesain.
-- [Direction / Now](direction/): arah saat ini tanpa roadmap bulanan yang mudah basi.
+
+## Di Luar Notes
+
+- [Projects](../projects/): bukti kerja yang benar-benar diimplementasikan, dianalisis, dieksploitasi, diselesaikan, atau didesain.
+- [Direction / Now](../direction/): arah saat ini tanpa roadmap bulanan yang mudah basi.
 
 ## Prinsip
 

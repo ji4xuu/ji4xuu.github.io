@@ -5,7 +5,7 @@ description: "Reverse engineering notes for binaries, assembly, compiler behavio
 
 Reverse Engineering is the pillar for understanding programs from the reader's side: binaries, assembly, compiler output, control flow, data flow, and behavior that must be reconstructed.
 
-This section does not claim expertise. It records the process of building the ability to read programs technically and verify the result.
+Notes in this section focus on machine models, observation, reconstruction, and verification.
 
 ## Focus
 

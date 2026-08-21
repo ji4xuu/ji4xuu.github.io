@@ -16,9 +16,15 @@ The purpose is to keep the work readable beyond the Indonesian audience while pr
 ## Supporting Foundations
 
 - [Foundations](foundations/): mathematics, systems programming, Python, and SageMath.
+
+## Practice / Integration
+
 - [CTF](ctf/): adversarial lab for practice and integration across the three pillars.
-- [Projects](projects/): evidence of work that was actually implemented, reversed, exploited, solved, or designed.
-- [Direction / Now](direction/): current direction without stale month-based planning.
+
+## Outside Notes
+
+- [Projects](../projects/): evidence of work that was actually implemented, reversed, exploited, solved, or designed.
+- [Direction / Now](../direction/): current direction without stale month-based planning.
 
 ## Principle
 

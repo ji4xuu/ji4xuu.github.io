@@ -1,14 +1,14 @@
 ---
 export function getStaticPaths() {
   const redirects = new Map([
-    ['crypto-writeups', 'ctf/crypto/'],
-    ['12-month-plan', 'direction/archive/12-month-ctf-plan/'],
+    ['crypto-writeups', (lang) => `/${lang}/notes/ctf/crypto/`],
+    ['12-month-plan', (lang) => `/${lang}/direction/archive/12-month-ctf-plan/`],
   ]);
 
   return ['id', 'en'].flatMap((lang) =>
-    Array.from(redirects).map(([legacy, target]) => ({
+    Array.from(redirects).map(([legacy, getTarget]) => ({
       params: { lang, legacy },
-      props: { target: `/${lang}/notes/${target}` },
+      props: { target: getTarget(lang) },
     })),
   );
 }

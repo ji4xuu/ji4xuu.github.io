@@ -11,13 +11,14 @@ Live routes:
 - Homepage: `/`
 - Indonesian notes: `/id/notes/`
 - English notes: `/en/notes/`
-- Projects and applied work: `/id/notes/projects/` and `/en/notes/projects/`
+- Projects and applied work: `/id/projects/` and `/en/projects/`
+- Direction and market watch: `/id/direction/` and `/en/direction/`
 
 ## Structure
 
 - `src/pages/`: custom routes, including the homepage and redirects.
 - `src/layouts/`: shared Astro layouts.
-- `src/content/docs/`: Markdown notes served by Starlight.
+- `src/content/docs/`: Markdown notes, projects, and direction pages served by Starlight.
 - `src/styles/`: site and docs styling.
 - `public/`: static files copied directly into the production build.
 - `.github/workflows/pages.yml`: GitHub Pages deployment workflow.

@@ -10,7 +10,7 @@ I want to study cryptography as a combination of mathematics, implementation, an
 ## Start Here
 
 - [Roadmap](roadmap/)
-- [Foundations](foundations/)
+- [Cryptographic Foundations](foundations/)
 - [CTF Cryptography](../ctf/crypto/)
 
 ## Topics To Grow

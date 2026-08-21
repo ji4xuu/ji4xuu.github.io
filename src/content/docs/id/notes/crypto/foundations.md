@@ -1,9 +1,9 @@
 ---
-title: "Foundations"
+title: "Fondasi Kriptografi"
 description: "Fondasi cryptography: assumptions, primitives, security notions, dan failure modes."
 ---
 
-Foundations adalah tempat untuk menata ulang dasar-dasar cryptography sebelum masuk ke primitive yang lebih modern.
+Fondasi Kriptografi adalah tempat untuk menata ulang dasar-dasar cryptography sebelum masuk ke primitive yang lebih modern.
 
 ## Yang Harus Kuat
 

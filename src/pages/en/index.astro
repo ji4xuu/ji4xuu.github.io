@@ -3,8 +3,8 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 
 const nav = [
   { label: 'Notes', href: '/en/notes/' },
-  { label: 'Projects', href: '/en/notes/projects/' },
-  { label: 'Direction', href: '#direction' },
+  { label: 'Projects', href: '/en/projects/' },
+  { label: 'Direction', href: '/en/direction/' },
   { label: 'Contact', href: '#contact' },
 ];
 ---
@@ -22,14 +22,14 @@ const nav = [
       <p class="kicker">Cryptography / Reverse Engineering / Binary Exploitation</p>
       <h1>Hi, I'm Ji4xuu.</h1>
       <p class="lede">
-        I am building technical depth in public around low-level security,
-        cryptography, and the mathematics and systems behind them:
-        understanding concepts, implementing, reversing, exploiting,
-        verifying, and distilling the result into notes and evidence.
+        I am building technical depth in low-level security, cryptography,
+        and the mathematics and systems foundations behind them: understanding
+        concepts, implementing, reversing, exploiting bugs, verifying results,
+        and distilling the work into notes and inspectable artifacts.
       </p>
       <div class="hero-actions">
         <a class="button primary" href="/en/notes/">Open notes</a>
-        <a class="button ghost" href="/en/notes/projects/">Projects</a>
+        <a class="button ghost" href="/en/projects/">Projects</a>
       </div>
     </section>
 
@@ -47,9 +47,9 @@ const nav = [
         <p class="panel-label">Inspect</p>
         <ul class="clean-list link-list">
           <li><a href="/en/notes/">Notes</a></li>
-          <li><a href="/en/notes/projects/">Projects</a></li>
+          <li><a href="/en/projects/">Projects</a></li>
           <li><a href="/en/notes/ctf/">CTF lab</a></li>
-          <li><a href="/en/notes/direction/">Direction / Now</a></li>
+          <li><a href="/en/direction/">Direction / Now</a></li>
         </ul>
       </article>
       <article class="panel span-4">
@@ -64,7 +64,7 @@ const nav = [
         <p class="panel-label">Binary Exploitation</p>
         <p>Memory corruption, exploit primitives, mitigations, ROP, and allocator behavior.</p>
       </article>
-      <article class="panel span-7">
+      <article class="panel span-12">
         <p class="panel-label">Foundations</p>
         <h2>Math and systems as a support layer.</h2>
         <p>
@@ -72,18 +72,6 @@ const nav = [
           support behavior reasoning, experiments, and verification of security
           techniques.
         </p>
-      </article>
-      <article class="panel span-5">
-        <p class="panel-label">Selected Work</p>
-        <p>
-          No mature artifact is listed yet. This section is intentionally sparse
-          until there is an implementation, exploit, writeup, or tool that can
-          genuinely be inspected.
-        </p>
-        <ul class="clean-list link-list">
-          <li><a href="/en/notes/projects/">Projects index</a></li>
-          <li><a href="/en/notes/ctf/">Curated CTF tracks</a></li>
-        </ul>
       </article>
     </section>
 

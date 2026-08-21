@@ -9,6 +9,8 @@ This is a personal site, but the repo should stay easy to understand after month
 - The homepage lives in `src/pages/index.astro`.
 - The English homepage lives in `src/pages/en/index.astro`.
 - Long-form notes live under `src/content/docs/{id,en}/notes/`.
+- Projects live under `src/content/docs/{id,en}/projects/`.
+- Direction pages live under `src/content/docs/{id,en}/direction/`.
 - The sidebar and locale settings live in `astro.config.mjs`.
 - Shared homepage layout and styling live in `src/layouts/` and `src/styles/`.
 - Static files in `public/` are copied as-is into the final build.
@@ -35,12 +37,14 @@ CTF is a lab for practicing and integrating the three pillars:
 - `notes/ctf/reverse-engineering/`
 - `notes/ctf/binary-exploitation/`
 
-Projects are separate from notes:
+Projects and Direction are separate from notes:
 
-- `notes/projects/` is for applied work and portfolio evidence.
-- `notes/direction/` is for current direction, market watching, and archived plans.
+- `projects/` is for applied work and portfolio evidence.
+- `direction/` is for current direction, market watching, and archived plans.
 
 Do not put Reverse Engineering or Binary Exploitation back under a generic Engineering section. Systems programming is a foundation; Rev and Pwn are first-class pillars.
+
+Structural changes should now be rare. New material should normally fit into the stable model: Home, Notes, Projects, Direction, and About/Contact.
 
 ## Notes vs Projects
 
@@ -169,6 +173,13 @@ This produces localized routes:
 /en/notes/foundations/systems/c/memory/
 ```
 
+Top-level Starlight pages such as Projects and Direction use slugs without `notes/`:
+
+```js
+{ slug: 'projects' }
+{ slug: 'direction' }
+```
+
 Nested dropdowns are defined by nested `items` arrays in `astro.config.mjs`. The C track is intentionally nested under:
 
 ```text
@@ -199,7 +210,9 @@ The repo keeps small redirect routes for compatibility:
 - Old `/id/notes/engineering/...` and `/en/notes/engineering/...` routes redirect to their new pillar or foundation routes.
 - Old `/id/notes/math/...` and `/en/notes/math/...` routes redirect to `notes/foundations/math/...`.
 - Old CTF roadmap and crypto writeup URLs redirect to their current locations.
-- Old Market Watch URLs redirect to `notes/direction/market-watch/`.
+- Old `/id/notes/projects/` and `/en/notes/projects/` routes redirect to top-level Projects.
+- Old `/id/notes/direction/...` and `/en/notes/direction/...` routes redirect to top-level Direction.
+- Old Market Watch URLs redirect to `direction/market-watch/`.
 
 Do not remove these unless all old links are known to be obsolete.
 

@@ -5,7 +5,7 @@ description: "Catatan reverse engineering untuk binary, assembly, compiler behav
 
 Reverse Engineering adalah pillar untuk memahami program dari sisi pembaca: binary, assembly, compiler output, control flow, data flow, dan behavior yang harus direkonstruksi.
 
-Bagian ini belum mengklaim expertise. Ini adalah tempat untuk mencatat proses membangun kemampuan membaca program secara teknis dan dapat diverifikasi.
+Catatan di bagian ini berfokus pada model mesin, observasi, rekonstruksi, dan verifikasi.
 
 ## Fokus
 

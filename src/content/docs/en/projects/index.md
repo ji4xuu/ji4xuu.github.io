@@ -30,10 +30,8 @@ A strong project should explain:
 - what I learned;
 - references.
 
-## Selected Work
+## Curation Principle
 
-No artifact is mature enough to list as selected work yet.
-
-This section is intentionally sparse until there is an implementation, exploit, writeup, or tool that can genuinely be inspected.
+An artifact belongs in Projects when there is something inspectable: source code, a writeup, an exploit, a runnable reversing note, a tool, challenge design, or a reproducible experiment.
 
 Maturity: `Seed`.

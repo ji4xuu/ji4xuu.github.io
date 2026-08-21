@@ -107,14 +107,14 @@ export default defineConfig({
         {
           label: 'Projects',
           translations: { id: 'Proyek' },
-          items: [{ slug: 'notes/projects' }],
+          items: [{ slug: 'projects' }],
         },
         {
           label: 'Direction',
           translations: { id: 'Arah' },
           items: [
-            { slug: 'notes/direction' },
-            { slug: 'notes/direction/market-watch' },
+            { slug: 'direction' },
+            { slug: 'direction/market-watch' },
           ],
         },
       ],

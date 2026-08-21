@@ -1,9 +1,9 @@
 ---
-title: "Foundations"
+title: "Cryptographic Foundations"
 description: "Cryptography foundations: assumptions, primitives, security notions, and failure modes."
 ---
 
-Foundations is where I organize the basics before moving into modern primitives.
+Cryptographic Foundations is where I organize the basics before moving into modern primitives.
 
 ## What Must Become Solid
 

@@ -1,0 +1,19 @@
+---
+export function getStaticPaths() {
+  const redirects = new Map([
+    ['market-watch', 'market-watch/'],
+    ['archive/12-month-ctf-plan', 'archive/12-month-ctf-plan/'],
+  ]);
+
+  return ['id', 'en'].flatMap((lang) =>
+    Array.from(redirects).map(([slug, target]) => ({
+      params: { lang, slug },
+      props: { target: `/${lang}/direction/${target}` },
+    })),
+  );
+}
+
+const { target } = Astro.props;
+
+return Astro.redirect(target);
+---

@@ -1,9 +1,9 @@
 ---
-title: "Foundations"
+title: "Fondasi"
 description: "Fondasi matematika, systems programming, dan komputasi untuk crypto, reverse engineering, dan binary exploitation."
 ---
 
-Foundations berisi alat dasar yang mendukung tiga pillar utama: Cryptography, Reverse Engineering, dan Binary Exploitation.
+Fondasi berisi alat dasar yang mendukung tiga pillar utama: Cryptography, Reverse Engineering, dan Binary Exploitation.
 
 Bagian ini bukan kumpulan bahasa pemrograman sebagai specialization terpisah. Matematika, C, C++, Rust, Python, dan SageMath dipakai untuk membangun model mental, menguji ide, membaca behavior program, dan memverifikasi teknik.
 

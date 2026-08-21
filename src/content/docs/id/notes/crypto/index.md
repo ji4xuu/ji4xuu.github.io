@@ -10,7 +10,7 @@ Saya ingin mempelajari cryptography sebagai gabungan antara matematika, implemen
 ## Mulai Dari Sini
 
 - [Roadmap](roadmap/)
-- [Foundations](foundations/)
+- [Fondasi Kriptografi](foundations/)
 - [CTF Cryptography](../ctf/crypto/)
 
 ## Topik Yang Akan Tumbuh
