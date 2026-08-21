@@ -1,6 +1,6 @@
 ---
 title: "Cryptography Roadmap"
-description: "English notes on applied cryptography, mathematics, engineering, and CTF."
+description: "Cryptography direction as one technical pillar."
 ---
 
 This roadmap keeps the learning direction sharp without locking a specialization too early.

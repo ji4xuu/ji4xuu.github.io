@@ -1,34 +1,27 @@
 ---
-title: "CTF Journey"
-description: "English notes on applied cryptography, mathematics, engineering, and CTF."
+title: "CTF"
+description: "CTF as an adversarial lab for cryptography, reverse engineering, and binary exploitation."
 ---
 
-CTF is used here as an adversarial cryptography lab.
+CTF is used here as an adversarial lab for practice and integration across three pillars: Cryptography, Reverse Engineering, and Binary Exploitation.
 
-I do not want this to become a high-volume solve log. The goal is to choose challenges that sharpen cryptographic intuition.
+I do not want this to become a high-volume solve log. The goal is to choose challenges that leave behind a reusable technique, mental model, or failure mode.
 
 ## Tracks
 
-- [Curated Crypto Writeups](crypto-writeups/)
-- [12-Month Plan](12-month-plan/)
+- [Cryptography](crypto/)
+- [Reverse Engineering](reverse-engineering/)
+- [Binary Exploitation](binary-exploitation/)
 
-## Challenge Priorities
+## Publication Standard
 
-- RSA and modular arithmetic mistakes.
-- Discrete logarithm and Diffie-Hellman variants.
-- ECC implementation flaws.
-- PRNG and randomness failures.
-- Lattice-based attacks.
-- Protocol mistakes.
-- ZK-related challenges once the foundation is ready.
+A writeup is worth publishing when it explains something durable:
 
-## Writeup Standard
+- attack pattern;
+- exploit primitive;
+- reversing technique;
+- mathematical idea;
+- implementation weakness;
+- verification method.
 
-A mature writeup should include:
-
-- problem summary;
-- key observation;
-- mathematical explanation;
-- exploit strategy;
-- implementation notes;
-- references.
+Maturity: `Working`.

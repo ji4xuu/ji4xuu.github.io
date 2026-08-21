@@ -1,6 +1,6 @@
 ---
 title: "Roadmap Cryptography"
-description: "Catatan bahasa Indonesia untuk applied cryptography, matematika, engineering, dan CTF."
+description: "Catatan arah cryptography sebagai salah satu pillar teknis."
 ---
 
 Roadmap ini menjaga arah belajar tetap tajam tanpa mengunci spesialisasi terlalu cepat.

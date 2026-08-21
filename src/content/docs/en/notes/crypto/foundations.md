@@ -1,6 +1,6 @@
 ---
 title: "Foundations"
-description: "English notes on applied cryptography, mathematics, engineering, and CTF."
+description: "Cryptography foundations: assumptions, primitives, security notions, and failure modes."
 ---
 
 Foundations is where I organize the basics before moving into modern primitives.
@@ -34,6 +34,4 @@ When reading a primitive, I want to ask:
 - One failure mode example when relevant.
 - Traceable references.
 
-## Status
-
-Initial draft. Technical details will be added gradually.
+Maturity: `Seed`.

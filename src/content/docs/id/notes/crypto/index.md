@@ -1,16 +1,17 @@
 ---
 title: "Cryptography"
-description: "Catatan bahasa Indonesia untuk applied cryptography, matematika, engineering, dan CTF."
+description: "Catatan cryptography sebagai salah satu pillar utama."
 ---
 
-Bagian ini adalah inti dari notes.
+Cryptography adalah salah satu dari tiga pillar utama notes ini, berdampingan dengan Reverse Engineering dan Binary Exploitation.
 
-Saya ingin mempelajari cryptography sebagai gabungan antara matematika, sistem, dan adversarial thinking. Sebuah primitive tidak cukup hanya tahu rumusnya. Saya ingin tahu apa asumsi security-nya, bagaimana ia diimplementasikan, dan bagaimana ia bisa gagal.
+Saya ingin mempelajari cryptography sebagai gabungan antara matematika, implementasi, dan adversarial thinking. Sebuah primitive tidak cukup hanya tahu rumusnya. Saya ingin tahu asumsi security-nya, batas implementasinya, dan bagaimana ia bisa gagal.
 
 ## Mulai Dari Sini
 
 - [Roadmap](roadmap/)
 - [Foundations](foundations/)
+- [CTF Cryptography](../ctf/crypto/)
 
 ## Topik Yang Akan Tumbuh
 
@@ -25,10 +26,10 @@ Saya ingin mempelajari cryptography sebagai gabungan antara matematika, sistem, 
 
 ## Standar Catatan
 
-Catatan yang matang seharusnya punya:
+Catatan yang matang sebaiknya bergerak melalui:
 
-- teori;
-- intuisi matematika;
-- implementasi;
-- attack atau failure mode;
-- referensi.
+```text
+theory -> intuition -> implementation -> attack -> verification
+```
+
+Maturity: `Working`.

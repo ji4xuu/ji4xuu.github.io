@@ -1,0 +1,19 @@
+---
+export function getStaticPaths() {
+  const redirects = new Map([
+    ['crypto-writeups', 'ctf/crypto/'],
+    ['12-month-plan', 'direction/archive/12-month-ctf-plan/'],
+  ]);
+
+  return ['id', 'en'].flatMap((lang) =>
+    Array.from(redirects).map(([legacy, target]) => ({
+      params: { lang, legacy },
+      props: { target: `/${lang}/notes/${target}` },
+    })),
+  );
+}
+
+const { target } = Astro.props;
+
+return Astro.redirect(target);
+---

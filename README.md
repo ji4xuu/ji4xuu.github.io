@@ -2,7 +2,7 @@
 
 This repository contains the source for my personal website and bilingual notes about:
 
-> Mathematics x Cryptography x Software Engineering x Adversarial Security
+> Mathematics x Cryptography x Low-Level Security x Systems
 
 The site is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). The homepage is a custom Astro page, while long-form notes are written in Markdown and rendered through Starlight.
 
@@ -11,6 +11,7 @@ Live routes:
 - Homepage: `/`
 - Indonesian notes: `/id/notes/`
 - English notes: `/en/notes/`
+- Projects and applied work: `/id/notes/projects/` and `/en/notes/projects/`
 
 ## Structure
 

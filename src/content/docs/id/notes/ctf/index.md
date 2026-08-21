@@ -1,34 +1,27 @@
 ---
-title: "CTF Journey"
-description: "Catatan bahasa Indonesia untuk applied cryptography, matematika, engineering, dan CTF."
+title: "CTF"
+description: "CTF sebagai lab adversarial untuk cryptography, reverse engineering, dan binary exploitation."
 ---
 
-CTF di sini dipakai sebagai lab adversarial cryptography.
+CTF di sini dipakai sebagai lab adversarial untuk practice dan integrasi tiga pillar: Cryptography, Reverse Engineering, dan Binary Exploitation.
 
-Saya tidak ingin menjadikan CTF sebagai solve log sebanyak-banyaknya. Yang dicari adalah challenge yang membuat intuisi crypto makin tajam.
+Saya tidak ingin menjadikan CTF sebagai solve log sebanyak-banyaknya. Yang dicari adalah challenge yang meninggalkan teknik, model mental, atau failure mode yang bisa dipakai ulang.
 
 ## Jalur
 
-- [Curated Crypto Writeups](crypto-writeups/)
-- [12-Month Plan](12-month-plan/)
+- [Cryptography](crypto/)
+- [Reverse Engineering](reverse-engineering/)
+- [Binary Exploitation](binary-exploitation/)
 
-## Prioritas Challenge
+## Standar Publikasi
 
-- RSA dan modular arithmetic mistake.
-- Discrete logarithm dan Diffie-Hellman variant.
-- ECC implementation flaw.
-- PRNG dan randomness failure.
-- Lattice-based attack.
-- Protocol mistake.
-- ZK-related challenge ketika fondasinya siap.
+Writeup layak dipublikasikan kalau menjelaskan sesuatu yang durable:
 
-## Standar Writeup
+- attack pattern;
+- exploit primitive;
+- reversing technique;
+- mathematical idea;
+- implementation weakness;
+- verification method.
 
-Writeup yang matang harus punya:
-
-- problem summary;
-- key observation;
-- penjelasan matematika;
-- exploit strategy;
-- implementation notes;
-- referensi.
+Maturity: `Working`.

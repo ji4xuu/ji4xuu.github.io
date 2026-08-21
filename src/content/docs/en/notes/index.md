@@ -1,28 +1,33 @@
 ---
 title: "Notes Home"
-description: "English notes on applied cryptography, mathematics, engineering, and CTF."
+description: "English notes on cryptography, reverse engineering, binary exploitation, and foundations."
 ---
 
 This is the English track for Ji4xuu's notes.
 
-The purpose is to keep the work readable beyond the Indonesian audience while preserving the same learning structure: mathematics, cryptography, engineering, and adversarial practice.
+The purpose is to keep the work readable beyond the Indonesian audience while preserving the same technical structure: low-level security, cryptography, and the mathematical/systems foundations behind them.
 
-## Main Tracks
+## Main Pillars
 
-- [Cryptography](crypto/): applied cryptography from foundations to modern topics.
-- [Mathematics](math/): abstract algebra and linear algebra.
-- [Engineering](engineering/): C, C++, SageMath, and Rust as working tools.
-- [CTF Journey](ctf/): crypto CTF as adversarial practice.
-- [Market Watch](market-watch/): roles and companies as roadmap sensors.
+- [Cryptography](crypto/): constructions, attacks, implementation failures, and mathematical foundations.
+- [Reverse Engineering](reverse-engineering/): binaries, assembly, compiler behavior, and program reconstruction.
+- [Binary Exploitation](binary-exploitation/): memory corruption, exploit primitives, mitigations, and exploit reasoning.
+
+## Supporting Foundations
+
+- [Foundations](foundations/): mathematics, systems programming, Python, and SageMath.
+- [CTF](ctf/): adversarial lab for practice and integration across the three pillars.
+- [Projects](projects/): evidence of work that was actually implemented, reversed, exploited, solved, or designed.
+- [Direction / Now](direction/): current direction without stale month-based planning.
 
 ## Principle
 
 ```text
-theory -> intuition -> implementation -> attack -> references -> notes
+learn -> understand -> implement / reverse / exploit / solve -> verify -> distill -> curate
 ```
 
-If a topic has not reached implementation or attack analysis, it is still work in progress.
+Notes are not raw transcripts. Create a note when there is a mental model, technique, experiment, attack pattern, or connection worth preserving.
 
 ## Status
 
-V2 improves the structure and tone. Technical depth will grow topic by topic.
+Maturity: `Working`.

@@ -3,6 +3,7 @@ import HomeLayout from '../layouts/HomeLayout.astro';
 
 const nav = [
   { label: 'Notes', href: '/id/notes/' },
+  { label: 'Projects', href: '/id/notes/projects/' },
   { label: 'Arah', href: '#direction' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -10,57 +11,79 @@ const nav = [
 
 <HomeLayout
   lang="id"
-  title="Ji4xuu | Applied Cryptography Notes"
-  description="Ji4xuu membangun catatan publik tentang mathematics, applied cryptography, engineering, dan adversarial security."
+  title="Ji4xuu | Low-Level Security Notes"
+  description="Ji4xuu membangun catatan publik tentang cryptography, reverse engineering, binary exploitation, dan fondasinya."
   nav={nav}
   alternateHref="/en/"
   alternateLabel="EN"
 >
   <main>
     <section class="hero">
-      <p class="kicker">Mathematics / Cryptography / Engineering / CTF</p>
+      <p class="kicker">Cryptography / Reverse Engineering / Binary Exploitation</p>
       <h1>Hi, saya Ji4xuu.</h1>
       <p class="lede">
-        Saya sedang membangun jalur belajar applied cryptography secara publik:
-        memahami matematikanya, menulis implementasi, memecahkan crypto
-        challenges, dan merapikan notes bilingual untuk pembaca Indonesia.
+        Saya sedang membangun technical depth secara publik di low-level
+        security, cryptography, serta matematika dan sistem di baliknya:
+        memahami konsep, mengimplementasikan, mereverse, mengeksploitasi,
+        memverifikasi, lalu mendistillasikannya menjadi notes dan evidence.
       </p>
       <div class="hero-actions">
         <a class="button primary" href="/id/notes/">Buka notes</a>
-        <a class="button ghost" href="https://github.com/ji4xuu">GitHub</a>
+        <a class="button ghost" href="/id/notes/projects/">Projects</a>
       </div>
     </section>
 
     <section class="home-grid" id="direction" aria-label="Site direction">
       <article class="panel span-7">
         <p class="panel-label">Interest</p>
-        <h2>Applied cryptography sebagai common core.</h2>
+        <h2>Low-level security, cryptography, dan systems reasoning.</h2>
         <p>
-          Saya belum mengunci diri ke satu specialization. Untuk sekarang,
-          fokusnya adalah common core: math, crypto fundamentals, engineering,
-          dan adversarial thinking.
+          Fokusnya sekarang lebih jelas: Cryptography, Reverse Engineering,
+          dan Binary Exploitation sebagai tiga pillar yang dipraktikkan lewat
+          CTF, eksperimen, implementasi, dan technical notes.
         </p>
       </article>
       <article class="panel span-5">
-        <p class="panel-label">Output</p>
+        <p class="panel-label">Inspect</p>
         <ul class="clean-list link-list">
           <li><a href="/id/notes/">Notes</a></li>
-          <li><a href="/id/notes/engineering/">Engineering notes</a></li>
-          <li><a href="/id/notes/ctf/crypto-writeups/">CTF crypto writeups</a></li>
-          <li><a href="/id/notes/crypto/roadmap/">Research direction</a></li>
+          <li><a href="/id/notes/projects/">Projects</a></li>
+          <li><a href="/id/notes/ctf/">CTF lab</a></li>
+          <li><a href="/id/notes/direction/">Direction / Now</a></li>
         </ul>
       </article>
       <article class="panel span-4">
-        <p class="panel-label">Math</p>
-        <p>Abstract algebra dan linear algebra untuk finite fields, ECC, lattices, dan ZK.</p>
+        <p class="panel-label">Cryptography</p>
+        <p>Construction, attacks, implementation failure, dan mathematical foundations.</p>
       </article>
       <article class="panel span-4">
-        <p class="panel-label">Engineering</p>
-        <p>C, C++, SageMath, dan Rust untuk menguji ide, bukan sekadar belajar syntax.</p>
+        <p class="panel-label">Reverse Engineering</p>
+        <p>Binary, assembly, compiler behavior, static/dynamic analysis, dan reconstruction.</p>
       </article>
       <article class="panel span-4">
-        <p class="panel-label">Security</p>
-        <p>CTF crypto sebagai lab untuk melihat asumsi gagal dan bug implementasi.</p>
+        <p class="panel-label">Binary Exploitation</p>
+        <p>Memory corruption, exploit primitives, mitigations, ROP, dan allocator behavior.</p>
+      </article>
+      <article class="panel span-7">
+        <p class="panel-label">Foundations</p>
+        <h2>Math dan systems sebagai support layer.</h2>
+        <p>
+          Abstract algebra, linear algebra, C, C++, Rust, Python, dan SageMath
+          dipakai sebagai fondasi untuk memahami behavior, membangun eksperimen,
+          dan memverifikasi teknik security.
+        </p>
+      </article>
+      <article class="panel span-5">
+        <p class="panel-label">Selected Work</p>
+        <p>
+          Belum ada artifact mature yang ditampilkan. Bagian ini sengaja sparse
+          sampai ada implementasi, exploit, writeup, atau tool yang benar-benar
+          bisa diperiksa.
+        </p>
+        <ul class="clean-list link-list">
+          <li><a href="/id/notes/projects/">Projects index</a></li>
+          <li><a href="/id/notes/ctf/">Curated CTF tracks</a></li>
+        </ul>
       </article>
     </section>
 

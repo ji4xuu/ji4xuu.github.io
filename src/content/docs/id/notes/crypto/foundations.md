@@ -1,6 +1,6 @@
 ---
 title: "Foundations"
-description: "Catatan bahasa Indonesia untuk applied cryptography, matematika, engineering, dan CTF."
+description: "Fondasi cryptography: assumptions, primitives, security notions, dan failure modes."
 ---
 
 Foundations adalah tempat untuk menata ulang dasar-dasar cryptography sebelum masuk ke primitive yang lebih modern.
@@ -34,6 +34,4 @@ Saat membaca sebuah primitive, saya ingin selalu bertanya:
 - Satu contoh failure mode jika relevan.
 - Referensi yang bisa dilacak ulang.
 
-## Status
-
-Draft awal. Detail teknis akan ditambahkan bertahap.
+Maturity: `Seed`.

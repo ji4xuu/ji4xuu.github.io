@@ -1,16 +1,17 @@
 ---
 title: "Cryptography"
-description: "English notes on applied cryptography, mathematics, engineering, and CTF."
+description: "Cryptography notes as one of the main technical pillars."
 ---
 
-This is the core notes section.
+Cryptography is one of the three main pillars of these notes, next to Reverse Engineering and Binary Exploitation.
 
-I want to study cryptography as a combination of mathematics, systems, and adversarial thinking. A primitive is not just a formula. I want to understand its assumptions, its implementation boundary, and the ways it can fail.
+I want to study cryptography as a combination of mathematics, implementation, and adversarial thinking. A primitive is not just a formula. I want to understand its assumptions, its implementation boundary, and the ways it can fail.
 
 ## Start Here
 
 - [Roadmap](roadmap/)
 - [Foundations](foundations/)
+- [CTF Cryptography](../ctf/crypto/)
 
 ## Topics To Grow
 
@@ -25,10 +26,10 @@ I want to study cryptography as a combination of mathematics, systems, and adver
 
 ## Note Standard
 
-A mature note should include:
+A mature note should move through:
 
-- theory;
-- mathematical intuition;
-- implementation;
-- attack or failure mode;
-- references.
+```text
+theory -> intuition -> implementation -> attack -> verification
+```
+
+Maturity: `Working`.

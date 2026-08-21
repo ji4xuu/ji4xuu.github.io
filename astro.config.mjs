@@ -6,7 +6,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Ji4xuu Notes',
-      description: 'Bilingual notes on applied cryptography, mathematics, engineering, and CTF.',
+      description: 'Bilingual notes on cryptography, reverse engineering, binary exploitation, and their foundations.',
       defaultLocale: 'id',
       locales: {
         id: {
@@ -39,68 +39,83 @@ export default defineConfig({
           translations: { id: 'Kriptografi' },
           items: [
             { slug: 'notes/crypto' },
-            { slug: 'notes/crypto/roadmap' },
             { slug: 'notes/crypto/foundations' },
           ],
         },
         {
-          label: 'Mathematics',
-          translations: { id: 'Matematika' },
-          items: [
-            { slug: 'notes/math' },
-            { slug: 'notes/math/abstract-algebra' },
-            { slug: 'notes/math/linear-algebra' },
-          ],
+          label: 'Reverse Engineering',
+          items: [{ slug: 'notes/reverse-engineering' }],
         },
         {
-          label: 'Engineering',
+          label: 'Binary Exploitation',
+          items: [{ slug: 'notes/binary-exploitation' }],
+        },
+        {
+          label: 'Foundations',
+          translations: { id: 'Fondasi' },
           items: [
-            { slug: 'notes/engineering' },
+            { slug: 'notes/foundations' },
+            {
+              label: 'Mathematics',
+              translations: { id: 'Matematika' },
+              items: [
+                { slug: 'notes/foundations/math' },
+                { slug: 'notes/foundations/math/abstract-algebra' },
+                { slug: 'notes/foundations/math/linear-algebra' },
+              ],
+            },
             {
               label: 'Systems Programming',
               translations: { id: 'Pemrograman Sistem' },
               items: [
-                { slug: 'notes/engineering/systems' },
+                { slug: 'notes/foundations/systems' },
                 {
                   label: 'C',
                   items: [
-                    { slug: 'notes/engineering/systems/c' },
-                    { slug: 'notes/engineering/systems/c/memory' },
-                    { slug: 'notes/engineering/systems/c/pointers' },
-                    { slug: 'notes/engineering/systems/c/integers' },
-                    { slug: 'notes/engineering/systems/c/debugging-build' },
-                    { slug: 'notes/engineering/systems/c/constant-time-basics' },
+                    { slug: 'notes/foundations/systems/c' },
+                    { slug: 'notes/foundations/systems/c/memory' },
+                    { slug: 'notes/foundations/systems/c/pointers' },
+                    { slug: 'notes/foundations/systems/c/integers' },
+                    { slug: 'notes/foundations/systems/c/debugging-build' },
+                    { slug: 'notes/foundations/systems/c/constant-time-basics' },
                   ],
                 },
-                { slug: 'notes/engineering/systems/cpp' },
-                { slug: 'notes/engineering/systems/rust' },
+                { slug: 'notes/foundations/systems/cpp' },
+                { slug: 'notes/foundations/systems/rust' },
               ],
             },
             {
               label: 'Mathematical Computing',
               translations: { id: 'Komputasi Matematis' },
               items: [
-                { slug: 'notes/engineering/mathematical-computing' },
-                { slug: 'notes/engineering/mathematical-computing/sagemath' },
+                { slug: 'notes/foundations/mathematical-computing' },
+                { slug: 'notes/foundations/mathematical-computing/python' },
+                { slug: 'notes/foundations/mathematical-computing/sagemath' },
               ],
             },
-            { slug: 'notes/engineering/reverse-engineering' },
-            { slug: 'notes/engineering/binary-exploitation' },
           ],
         },
         {
-          label: 'CTF Journey',
-          translations: { id: 'Journey CTF' },
+          label: 'CTF',
           items: [
             { slug: 'notes/ctf' },
-            { slug: 'notes/ctf/crypto-writeups' },
-            { slug: 'notes/ctf/12-month-plan' },
+            { slug: 'notes/ctf/crypto' },
+            { slug: 'notes/ctf/reverse-engineering' },
+            { slug: 'notes/ctf/binary-exploitation' },
           ],
         },
         {
-          label: 'Market Watch',
-          translations: { id: 'Pantauan Industri' },
-          items: [{ slug: 'notes/market-watch' }],
+          label: 'Projects',
+          translations: { id: 'Proyek' },
+          items: [{ slug: 'notes/projects' }],
+        },
+        {
+          label: 'Direction',
+          translations: { id: 'Arah' },
+          items: [
+            { slug: 'notes/direction' },
+            { slug: 'notes/direction/market-watch' },
+          ],
         },
       ],
     }),

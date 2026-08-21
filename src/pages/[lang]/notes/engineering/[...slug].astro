@@ -1,0 +1,31 @@
+---
+export function getStaticPaths() {
+  const redirects = new Map([
+    ['', 'foundations/'],
+    ['reverse-engineering', 'reverse-engineering/'],
+    ['binary-exploitation', 'binary-exploitation/'],
+    ['systems', 'foundations/systems/'],
+    ['systems/c', 'foundations/systems/c/'],
+    ['systems/c/memory', 'foundations/systems/c/memory/'],
+    ['systems/c/pointers', 'foundations/systems/c/pointers/'],
+    ['systems/c/integers', 'foundations/systems/c/integers/'],
+    ['systems/c/debugging-build', 'foundations/systems/c/debugging-build/'],
+    ['systems/c/constant-time-basics', 'foundations/systems/c/constant-time-basics/'],
+    ['systems/cpp', 'foundations/systems/cpp/'],
+    ['systems/rust', 'foundations/systems/rust/'],
+    ['mathematical-computing', 'foundations/mathematical-computing/'],
+    ['mathematical-computing/sagemath', 'foundations/mathematical-computing/sagemath/'],
+  ]);
+
+  return ['id', 'en'].flatMap((lang) =>
+    Array.from(redirects).map(([slug, target]) => ({
+      params: { lang, slug: slug || undefined },
+      props: { target: `/${lang}/notes/${target}` },
+    })),
+  );
+}
+
+const { target } = Astro.props;
+
+return Astro.redirect(target);
+---

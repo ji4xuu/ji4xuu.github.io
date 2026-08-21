@@ -1,28 +1,33 @@
 ---
 title: "Beranda Catatan"
-description: "Catatan bahasa Indonesia untuk applied cryptography, matematika, engineering, dan CTF."
+description: "Catatan bahasa Indonesia untuk cryptography, reverse engineering, binary exploitation, dan foundations."
 ---
 
 Ini adalah jalur bahasa Indonesia untuk catatan Ji4xuu.
 
-Saya memakai bagian ini untuk membangun resource yang serius tentang cryptography, matematika, engineering, dan CTF. Fokusnya bukan membuat catatan sebanyak mungkin, tetapi membuat artifact yang bisa dibaca ulang: ada konteks, ada intuisi, ada implementasi, dan ada cara melihat kegagalan.
+Saya memakai bagian ini untuk membangun resource yang serius tentang low-level security, cryptography, dan fondasi matematika/sistem di baliknya. Fokusnya bukan membuat catatan sebanyak mungkin, tetapi membuat technical memory yang bisa dibaca ulang: ada konteks, ada model mental, ada implementasi atau analisis, dan ada cara verifikasi.
 
-## Jalur Utama
+## Pillar Utama
 
-- [Cryptography](crypto/): catatan applied cryptography dari fondasi sampai topik modern.
-- [Mathematics](math/): abstract algebra dan linear algebra sebagai fondasi.
-- [Engineering](engineering/): C, C++, SageMath, dan Rust sebagai alat kerja.
-- [CTF Journey](ctf/): crypto CTF sebagai lab adversarial.
-- [Market Watch](market-watch/): role dan perusahaan yang menjadi sensor roadmap.
+- [Cryptography](crypto/): construction, attack, implementation failure, dan mathematical foundation.
+- [Reverse Engineering](reverse-engineering/): binary, assembly, compiler behavior, dan program reconstruction.
+- [Binary Exploitation](binary-exploitation/): memory corruption, exploit primitives, mitigations, dan exploit reasoning.
+
+## Supporting Foundations
+
+- [Foundations](foundations/): mathematics, systems programming, Python, dan SageMath.
+- [CTF](ctf/): lab adversarial untuk practice dan integrasi tiga pillar.
+- [Projects](projects/): bukti kerja yang benar-benar diimplementasikan, direverse, diexploit, disolve, atau didesain.
+- [Direction / Now](direction/): arah saat ini tanpa roadmap bulanan yang mudah basi.
 
 ## Prinsip
 
 ```text
-theory -> intuition -> implementation -> attack -> references -> notes
+learn -> understand -> implement / reverse / exploit / solve -> verify -> distill -> curate
 ```
 
-Kalau sebuah topik belum mencapai tahap implementasi atau attack, catatan itu masih dianggap work in progress.
+Catatan bukan transcript mentah. Buat note ketika ada model mental, teknik, eksperimen, attack pattern, atau koneksi yang layak dipertahankan.
 
 ## Status
 
-V2 ini merapikan struktur dan bahasa. Detail teknis akan tumbuh per topik.
+Maturity: `Working`.
