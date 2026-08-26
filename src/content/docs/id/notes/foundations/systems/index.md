@@ -12,6 +12,10 @@ Systems programming adalah jalur untuk memahami bagaimana program benar-benar be
 - Rust untuk modern security tooling dan cryptographic engineering.
 - Debugging, build systems, dan cara membaca behavior program.
 
+## Catatan
+
+- [Assembly](assembly/): x86-64, register, data-flow, syscall Linux, dan workflow dari source assembly ke executable.
+
 ## Status
 
 Draft awal. Bagian ini akan tumbuh bersama catatan Reverse Engineering dan Binary Exploitation.

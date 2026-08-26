@@ -1,0 +1,12 @@
+---
+title: "Assembly"
+description: "Catatan assembly untuk x86-64, register, data-flow, syscall Linux, dan executable."
+---
+
+Assembly adalah fondasi untuk membaca program pada level yang lebih dekat dengan CPU. Bagian ini dipakai untuk menyimpan catatan dari pwn.college dan materi lain yang membantu Reverse Engineering dan Binary Exploitation.
+
+## Catatan
+
+- [Your First Program](your-first-program/): register x86-64, `mov`, syscall Linux, ABI, assemble, link, dan executable.
+
+Maturity: `Seed`.
