@@ -70,6 +70,13 @@ export default defineConfig({
               items: [
                 { slug: 'notes/foundations/systems' },
                 {
+                  label: 'Assembly',
+                  items: [
+                    { slug: 'notes/foundations/systems/assembly' },
+                    { slug: 'notes/foundations/systems/assembly/your-first-program' },
+                  ],
+                },
+                {
                   label: 'C',
                   items: [
                     { slug: 'notes/foundations/systems/c' },

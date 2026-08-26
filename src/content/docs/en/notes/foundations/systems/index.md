@@ -12,6 +12,10 @@ Systems programming is the path for understanding how programs actually run.
 - Rust for modern security tooling and cryptographic engineering.
 - Debugging, build systems, and reading program behavior.
 
+## Notes
+
+- [Assembly](assembly/): x86-64, registers, data flow, Linux syscalls, and the path from assembly source to executable.
+
 ## Status
 
 Initial draft. This section will grow together with Reverse Engineering and Binary Exploitation notes.
