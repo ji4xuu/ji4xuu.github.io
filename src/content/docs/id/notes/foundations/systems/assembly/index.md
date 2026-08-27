@@ -9,5 +9,6 @@ Assembly adalah fondasi untuk membaca program pada level yang lebih dekat dengan
 
 - [Your First Program](your-first-program/): register x86-64, `mov`, syscall Linux, ABI, assemble, link, dan executable.
 - [Memory](memory/): address, pointer, dereference, load/store, offset, little-endian, stack, dan double dereference.
+- [The Stack](the-stack/): `rsp`, `argc`, `argv`, stack offsets, double dereference, dan `pop`.
 
 Maturity: `Seed`.

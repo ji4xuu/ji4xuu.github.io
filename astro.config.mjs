@@ -75,6 +75,7 @@ export default defineConfig({
                     { slug: 'notes/foundations/systems/assembly' },
                     { slug: 'notes/foundations/systems/assembly/your-first-program' },
                     { slug: 'notes/foundations/systems/assembly/memory' },
+                    { slug: 'notes/foundations/systems/assembly/the-stack' },
                   ],
                 },
                 {

@@ -9,5 +9,6 @@ Assembly is a foundation for reading programs closer to the CPU. This section co
 
 - [Your First Program](your-first-program/): x86-64 registers, `mov`, Linux syscalls, ABI, assemble, link, and executable files.
 - [Memory](memory/): addresses, pointers, dereferencing, load/store, offsets, little-endian, stack, and double dereference.
+- [The Stack](the-stack/): `rsp`, `argc`, `argv`, stack offsets, double dereference, and `pop`.
 
 Maturity: `Seed`.
