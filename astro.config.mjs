@@ -76,8 +76,10 @@ export default defineConfig({
                     { slug: 'notes/foundations/systems/assembly/your-first-program' },
                     { slug: 'notes/foundations/systems/assembly/memory' },
                     { slug: 'notes/foundations/systems/assembly/the-stack' },
+                    { slug: 'notes/foundations/systems/assembly/nibbling-on-numbers' },
                   ],
                 },
+                { slug: 'notes/foundations/systems/software-introspection' },
                 {
                   label: 'C',
                   items: [

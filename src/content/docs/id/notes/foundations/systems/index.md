@@ -15,6 +15,7 @@ Systems programming adalah jalur untuk memahami bagaimana program benar-benar be
 ## Catatan
 
 - [Assembly](assembly/): x86-64, register, data-flow, syscall Linux, dan workflow dari source assembly ke executable.
+- [Software Introspection](software-introspection/): `objdump`, `strace`, GDB, runtime state, register, memory, dan kontrol execution.
 
 ## Status
 

@@ -15,6 +15,7 @@ Systems programming is the path for understanding how programs actually run.
 ## Notes
 
 - [Assembly](assembly/): x86-64, registers, data flow, Linux syscalls, and the path from assembly source to executable.
+- [Software Introspection](software-introspection/): `objdump`, `strace`, GDB, runtime state, registers, memory, and execution control.
 
 ## Status
 
