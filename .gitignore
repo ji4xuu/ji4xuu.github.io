@@ -6,6 +6,10 @@ dist/
 .astro/
 book/
 
+# MkDocs
+/.venv/
+/site/
+
 # Local tooling output
 target/
 .DS_Store

@@ -1,54 +1,33 @@
 # Ji4xuu Notes
 
-This repository contains the source for my personal website and bilingual notes about:
+A personal technical knowledge base and blog built with MkDocs and Material for MkDocs. All site content lives in `docs/` as plain Markdown.
 
-> Mathematics x Cryptography x Low-Level Security x Systems
+## Install and preview
 
-The site is built with [Astro](https://astro.build/) and [Starlight](https://starlight.astro.build/). The homepage is a custom Astro page, while long-form notes are written in Markdown and rendered through Starlight.
-
-Live routes:
-
-- Homepage: `/`
-- Indonesian notes: `/id/notes/`
-- English notes: `/en/notes/`
-- Projects and applied work: `/id/projects/` and `/en/projects/`
-- Direction and market watch: `/id/direction/` and `/en/direction/`
-
-## Structure
-
-- `src/pages/`: custom routes, including the homepage and redirects.
-- `src/layouts/`: shared Astro layouts.
-- `src/content/docs/`: Markdown notes, projects, and direction pages served by Starlight.
-- `src/styles/`: site and docs styling.
-- `public/`: static files copied directly into the production build.
-- `.github/workflows/pages.yml`: GitHub Pages deployment workflow.
-
-Important static files:
-
-- `public/.nojekyll`: required for GitHub Pages so generated Astro assets are served correctly.
-- `public/favicon.svg`: site icon.
-
-## Local Development
-
-Use the Node version pinned in `.nvmrc`:
+Use Python 3.10 or newer and run these commands from the repository root.
 
 ```bash
-nvm install
-nvm use
-npm install
-npm run dev
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdocs serve
 ```
 
-Build and preview the production output locally:
+Open <http://127.0.0.1:8000/>. MkDocs reloads the preview as you edit. Run `mkdocs build --strict` to validate the site and generate `site/`.
 
-```bash
-npm run build
-npm run preview
-```
+## Add content
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the maintainer workflow, content conventions, dependency policy, and pre-publish checklist.
+- Put syntax and API notes in `docs/reference/`, worked examples in `docs/cookbook/`, and articles in `docs/blog/`.
+- Copy the [topic template](templates/topic.md) to a new Markdown file such as `docs/reference/python/strings.md`. Replace the title and keep the sections you need.
+- To add a category, create a subdirectory such as `docs/reference/rust/` and give it an `index.md` with a heading such as `# Rust`.
+- Link to other pages with relative Markdown links, for example `[Python](../reference/python/index.md)` from a cookbook page.
 
-## Deployment
+MkDocs discovers Markdown files under `docs/` automatically. The sidebar groups them by folder and sorts entries by path, with `index.md` first in each folder. Page headings supply the page titles and table of contents. See the [MkDocs navigation documentation](https://www.mkdocs.org/user-guide/configuration/#nav).
 
-GitHub Pages deployment is handled by the workflow in `.github/workflows/pages.yml`.
-The workflow installs dependencies, builds the Astro site, uploads the static output, and deploys it to GitHub Pages.
+## Write code and math
+
+Label fenced code blocks with the language, such as `python`, `bash`, or `cpp`. Use `$...$` for inline math and `$$` on its own lines for display math. MathJax loads from a CDN in the browser. The [formatting example](docs/cookbook/markdown-example.md) shows the Markdown for a code block, equations, a table, and an admonition.
+
+## Deploy
+
+In the GitHub repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Pushes to `main` trigger the [deployment workflow](.github/workflows/deploy.yml), which runs a strict build and publishes `site/`. You can also run **Deploy MkDocs to GitHub Pages** manually on `main` from the **Actions** tab. See [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
