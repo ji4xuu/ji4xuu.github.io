@@ -1,74 +1,152 @@
 # Strings and Bytes
 
-`str` stores Unicode text. `bytes` stores immutable octets and `bytearray` stores mutable octets. Explicit encodings and byte order keep conversions reversible across files and binary formats.
+`str` represents Unicode text, `bytes` represents immutable binary data, and `bytearray` represents mutable binary data.
 
 ## Quick Reference
 
 | Syntax or API | Result and behavior |
 | --- | --- |
-| `text.encode(encoding='utf-8', errors='strict')` | Returns bytes. Unrepresentable text raises `UnicodeEncodeError` by default. |
-| `data.decode(encoding='utf-8', errors='strict')` | Returns text. Invalid encoded input raises `UnicodeDecodeError` by default. |
-| `bytes(iterable), bytearray(iterable), memoryview(buffer)` | Construct immutable or mutable buffers, or a view of existing buffer storage. |
-| `data.hex(sep), bytes.fromhex(text)` | Format hex as text and reconstruct bytes. Hex parsing accepts whitespace. |
-| `n.to_bytes(length, byteorder, signed=False)` | Serialize an integer at an explicit byte width and byte order. |
-| `int.from_bytes(data, byteorder, signed=False)` | Interpret bytes as an integer. Signed mode uses two's complement. |
-| `n.bit_length()` | Number of significant bits of the absolute value of an integer. |
-| `s.split(sep=None, maxsplit=-1), s.rsplit(sep, maxsplit)` | Return lists of fields. Default splitting collapses runs of whitespace. |
-| `s.strip(chars), s.splitlines(), sep.join(parts)` | Remove boundary characters, split lines, or concatenate fragments. |
-| `s[start:stop:step], s.replace(old, new, count)` | Slice or produce a replacement string of the same representation. |
+| `text.encode(encoding="utf-8")` | Convert text to bytes. |
+| `data.decode(encoding="utf-8")` | Decode bytes into text. |
+| `bytes(iterable), bytearray(iterable)` | Construct immutable or mutable byte sequences. |
+| `memoryview(buffer)` | Access existing buffer storage without copying it. |
+| `data.hex(), bytes.fromhex(text)` | Convert between bytes and hexadecimal text. |
+| `n.to_bytes(length, byteorder, signed=False)` | Serialize an integer into bytes. |
+| `int.from_bytes(data, byteorder, signed=False)` | Interpret bytes as an integer. |
+| `n.bit_length()` | Return the significant bit length of an integer. |
+| `s.split(sep=None, maxsplit=-1)` | Split into fields from the left. |
+| `s.rsplit(sep=None, maxsplit=-1)` | Split into fields from the right. |
+| `s.splitlines()` | Split into lines. |
+| `sep.join(parts)` | Concatenate fragments using a separator. |
+| `s.strip(), s.lstrip(), s.rstrip()` | Remove surrounding, leading, or trailing characters. |
+| `s.find(sub), s.index(sub)` | Find the first occurrence of a substring. |
+| `s.count(sub)` | Count non-overlapping occurrences. |
+| `s.startswith(prefix), s.endswith(suffix)` | Test a prefix or suffix. |
 | `s.removeprefix(prefix), s.removesuffix(suffix)` | Remove an exact prefix or suffix if present. |
+| `s.replace(old, new, count)` | Replace occurrences of a substring. |
+| `s[start:stop:step]` | Extract a slice. |
 
-## Examples
-
-Convert text, hex, and binary data without losing information.
+## Text and Bytes
 
 ```python
 text = "café"
 data = text.encode("utf-8")
-assert data.hex() == "636166c3a9"
-assert bytes.fromhex("63 61 66 c3 a9").decode("utf-8") == text
-assert len(text) == 4 and len(data) == 5
 
-packet = bytearray([0, 127, 255])
-packet[1] = 128
-view = memoryview(packet)
-view[0] = 42
-assert bytes(packet) == bytes([42, 128, 255])
-assert data[0] == 99 and data[:1] == b"c"
+assert data == b"caf\xc3\xa9"
+assert data.decode("utf-8") == text
+
+# Characters and encoded bytes are not necessarily equal in length.
+assert len(text) == 4
+assert len(data) == 5
+
+# Construct binary data
+assert bytes(3) == b"\x00\x00\x00"
+assert bytes([65, 66, 67]) == b"ABC"
+assert b"\x41\x42\x43" == b"ABC"
+
+# Indexing vs slicing
+assert data[0] == 99
+assert data[:1] == b"c"
 ```
 
-Preserve width and byte order when serializing integers.
+## Mutable Byte Sequences
+
+```python
+data = bytearray([0, 127, 255])
+
+data[1] = 128
+data.append(10)
+
+assert bytes(data) == b"\x00\x80\xff\x0a"
+
+view = memoryview(data)
+view[0] = 42
+
+assert data[0] == 42
+```
+
+## Hexadecimal Conversion
+
+```python
+data = b"ABC"
+
+assert data.hex() == "414243"
+assert data.hex(" ") == "41 42 43"
+
+assert bytes.fromhex("414243") == b"ABC"
+assert bytes.fromhex("41 42 43") == b"ABC"
+```
+
+## Integer and Byte Conversion
+
+| Byte order | Meaning |
+| --- | --- |
+| `"big"` | Most significant byte first. |
+| `"little"` | Least significant byte first. |
 
 ```python
 n = 0x1234
-assert n.to_bytes(4, "big").hex() == "00001234"
-assert n.to_bytes(4, "little").hex() == "34120000"
-assert int.from_bytes(bytes.fromhex("34120000"), "little") == n
-assert (-2).to_bytes(2, "big", signed=True).hex() == "fffe"
-assert int.from_bytes(bytes.fromhex("fffe"), "big", signed=True) == -2
+
+assert n.to_bytes(4, "big") == b"\x00\x00\x12\x34"
+assert n.to_bytes(4, "little") == b"\x34\x12\x00\x00"
+
+assert int.from_bytes(b"\x12\x34", "big") == n
+assert int.from_bytes(b"\x34\x12", "little") == n
+
+# Calculate minimum width for a nonnegative integer.
 width = max(1, (n.bit_length() + 7) // 8)
-assert n.to_bytes(width, "big").hex() == "1234"
+assert n.to_bytes(width, "big") == b"\x12\x34"
+
+# Signed conversion using two's complement
+assert (-2).to_bytes(2, "big", signed=True) == b"\xff\xfe"
+assert int.from_bytes(b"\xff\xfe", "big", signed=True) == -2
 ```
 
-Parse fields while retaining intentional empty values.
+## Text Parsing and Manipulation
 
 ```python
-record = " key = value=extra  "
+record = " key = value=extra "
+
 key, value = record.strip().split("=", 1)
 assert (key.strip(), value.strip()) == ("key", "value=extra")
+
+# Split with and without explicit separators
 assert "a,,b".split(",") == ["a", "", "b"]
 assert " a  b ".split() == ["a", "b"]
+assert "a:b:c".rsplit(":", 1) == ["a:b", "c"]
+
+# Split lines and join fragments
 assert "a\nb\n".splitlines() == ["a", "b"]
+assert ":".join(["ab", "cd"]) == "ab:cd"
 assert b":".join([b"ab", b"cd"]) == b"ab:cd"
+
+# Searching and replacement
+assert "hello world".find("world") == 6
+assert "hello world".find("test") == -1
+assert "aaa".replace("a", "b", 2) == "bba"
+
+# Prefix and suffix
+assert "0xffff".removeprefix("0x") == "ffff"
+assert "data.txt".removesuffix(".txt") == "data"
+
+# Whitespace removal
+assert "  abc  ".strip() == "abc"
+assert "abc\n".rstrip("\n") == "abc"
 ```
 
 ## Common Mistakes
 
-- `bytes(3)` allocates three zero bytes. `bytes([3])` contains one octet with value 3. `str(b'abc')` produces a representation, so decode explicitly.
-- `bytes` indexing returns an `int`. Slicing returns `bytes`. A slice of a `memoryview` shares storage until released.
-- `int.from_bytes` loses original leading-zero padding. Save field width separately and specify it on output. Insufficient width raises `OverflowError`. The width calculation shown assumes a nonnegative integer.
-- `strip(chars)` removes any listed boundary character, so use `removeprefix` for a literal prefix. An explicit separator preserves empty fields.
-- `errors='ignore'` or `'replace'` can destroy information. Keep strict decoding for structured input unless data loss is intentional.
+- `str(b"abc")` produces a textual representation of the bytes. Use `decode()` to recover encoded text.
+- `str` and `bytes` cannot be concatenated directly.
+- `bytes(3)` creates three zero bytes, while `bytes([3])` creates one byte with value 3.
+- Byte values must be integers between 0 and 255.
+- Indexing `bytes` returns an integer; slicing returns another `bytes` object.
+- `int.from_bytes()` does not preserve leading-zero padding. Store the original width separately when it matters.
+- Insufficient integer serialization width raises `OverflowError`.
+- `strip(chars)` removes any listed boundary character, not an exact prefix or suffix.
+- `find()` returns `-1` if a substring is absent, while `index()` raises `ValueError`.
+- Explicit separators preserve empty fields, whereas default whitespace splitting does not.
+- Encoding or decoding with `errors="ignore"` or `errors="replace"` may lose information.
 
 ## Related Topics
 
@@ -81,5 +159,5 @@ assert b":".join([b"ab", b"cd"]) == b"ab:cd"
 
 ## References
 
-- [Text and binary sequence types](https://docs.python.org/3.12/library/stdtypes.html)
+- [Text and Binary Sequence Types](https://docs.python.org/3.12/library/stdtypes.html)
 - [Unicode HOWTO](https://docs.python.org/3.12/howto/unicode.html)
