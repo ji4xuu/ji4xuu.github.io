@@ -4,16 +4,18 @@ A personal technical knowledge base and blog built with MkDocs and Material for 
 
 ## Install and preview
 
-Use Python 3.10 or newer and run these commands from the repository root.
+Use Python 3.12, matching the GitHub Actions build environment, and run these commands from the repository root.
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 mkdocs serve
 ```
 
 Open <http://127.0.0.1:8000/>. MkDocs reloads the preview as you edit. Run `mkdocs build --strict` to validate the site and generate `site/`.
+
+The local `cry` environment provides Python 3.12 and SageMath 10.9. If Python 3.12 is available through that environment, activate it first and use `python -m venv .venv` to create the website's build environment. The pinned MkDocs dependencies live in `.venv`. Use `cry` to run Python and SageMath reference examples.
 
 ## Add content
 

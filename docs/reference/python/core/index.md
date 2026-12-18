@@ -1,6 +1,6 @@
 # Python Core
 
-Language features and built-ins used throughout this reference. Examples target ordinary Python 3.10+ and use assertions to make expected results explicit.
+Language features and built-ins used throughout this reference. Examples target Python 3.12 and use assertions to make expected results explicit.
 
 - [Data Types and Type Conversion](data-types.md) — Numeric and collection types, conversion and identity.
 - [Strings and Bytes](strings-and-bytes.md) — Encodings, buffers, hex, width, endianness and field parsing.

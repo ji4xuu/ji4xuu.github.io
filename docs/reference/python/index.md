@@ -1,6 +1,6 @@
 # Python
 
-Practical syntax and APIs for Python programming, exact arithmetic, mathematical computation and binary data handling. Examples target Python 3.10 or later unless indicated otherwise. Python standard-library links use the Python 3.12 documentation.
+Practical syntax and APIs for Python programming, exact arithmetic, mathematical computation and binary data handling. Examples target Python 3.12, matching the local technical environment and standard-library documentation. Many examples also work on earlier Python versions.
 
 ## Categories
 
