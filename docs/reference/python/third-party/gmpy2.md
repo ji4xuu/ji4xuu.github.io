@@ -1,43 +1,89 @@
 # gmpy2
 
-gmpy2 uses GMP, MPFR and MPC to provide multiprecision integers, rationals, reals and complex numbers. Install the `gmpy2` package for exact large-integer arithmetic and controlled-precision numerical computation.
+gmpy2 provides high-performance multiprecision arithmetic using GMP, MPFR, and MPC.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `gmpy2.mpz(value, base=0), mpq(numerator,denominator)` | Construct an arbitrary-precision integer or normalized rational. |
-| `gmpy2.mpfr(value), get_context().precision` | Construct a multiprecision real and read or configure binary precision. |
-| `gmpy2.gcd(a,b), lcm(a,b), gcdext(a,b)` | Return GCD, LCM or tuple `(g,s,t)` with `a*s+b*t == g`. |
-| `gmpy2.powmod(a,e,m), invert(a,m)` | Return modular exponentiation or inverse (noninvertible values raise). |
-| `gmpy2.isqrt(n), iroot(n,k)` | Integer square-root floor or `(root, exact)` for the kth root. |
-| `gmpy2.is_prime(n), next_prime(n)` | Test probable primality or locate the next probable prime greater than n. |
-| `int(value), value.digits(base=10)` | Convert compatible values to a Python int or format an `mpz` in a selected base. |
+| `g.mpz(value), g.mpz(text, base)` | Multiprecision integer. |
+| `g.mpq(a, b)` | Exact rational number. |
+| `g.mpfr(value)` | Multiprecision real number. |
+| `g.get_context().precision` | Floating-point precision in bits. |
+| `g.gcd(a,b), g.lcm(a,b)` | GCD and LCM. |
+| `g.gcdext(a,b)` | Extended GCD: `(d,s,t)`. |
+| `g.powmod(a,e,m)` | Modular exponentiation. |
+| `g.invert(a,m)` | Modular inverse. |
+| `g.isqrt(n)` | Floor integer square root. |
+| `g.iroot(n,k)` | Integer kth root and exactness flag. |
+| `g.is_square(n), g.is_power(n)` | Perfect-square and perfect-power tests. |
+| `g.is_prime(n), g.next_prime(n)` | Primality test and next probable prime. |
+| `n.bit_length(), n.digits(base)` | Bit length and textual base representation. |
+| `int(n)` | Convert to native Python integer. |
 
-## Examples
+## Types and Conversions
 
 ```python
 import gmpy2 as g
 
-a = g.mpz("12345678901234567890")
-assert int(a) == 12345678901234567890
-assert g.mpq(2, 4) == g.mpq(1, 2)
+n = g.mpz("12345678901234567890")
+n = g.mpz("ff", 16)               # 255
+
+int(n)                            # Python int
+n.digits(16)                      # 'ff'
+n.bit_length()                    # 8
+
+g.mpq(2, 4)                       # 1/2
+
+g.get_context().precision = 100   # Bits, not decimal digits
+```
+
+## Integer and Modular Arithmetic
+
+```python
+import gmpy2 as g
+
+g.gcd(84, 30)                     # 6
+g.lcm(12, 18)                     # 36
+
 d, s, t = g.gcdext(84, 30)
-assert d == 6 and 84*s + 30*t == d
-assert g.powmod(3, 4, 7) == 4
-assert g.invert(3, 7) == 5
-assert g.isqrt(99) == 9
-root, exact = g.iroot(82, 4)
-assert root == 3 and not exact
-assert g.is_prime(97) and g.next_prime(97) == 101
+assert 84*s + 30*t == d
+
+g.powmod(3, 4, 7)                 # 4
+g.invert(3, 7)                    # 5
+```
+
+## Integer Roots
+
+```python
+g.isqrt(99)                       # 9
+
+g.iroot(81, 4)                    # (3, True)
+g.iroot(82, 4)                    # (3, False)
+
+root, exact = g.iroot(81, 4)
+
+g.is_square(81)                   # True
+g.is_power(64)                    # True
+```
+
+## Primality
+
+```python
+g.is_prime(97)                    # True
+g.next_prime(97)                  # 101
 ```
 
 ## Common Mistakes
 
-- `mpz` interoperates with many Python integer operations, but APIs expecting Python's exact concrete `int` type may need an explicit conversion.
-- An integer root is a floor by default. Inspect the exactness flag when testing perfect powers.
-- A modular inverse requires coprimality. `invert` raises `ZeroDivisionError` for a missing inverse.
-- Primality testing for large inputs is generally probabilistic. MPFR precision is measured in bits and real arithmetic is rounded.
+- `mpz` and Python `int` are different types.
+- Use `int(n)` when an external API requires native Python integers.
+- `iroot(n,k)` requires n >= 0 and k > 0.
+- Always inspect the exactness flag when checking an exact integer root.
+- `invert(a,m)` raises `ZeroDivisionError` when no inverse exists.
+- For large integers, primality tests generally provide probable-prime results.
+- MPFR precision is measured in bits, not decimal digits.
+- `mpz.digits()` returns a string, unlike Sage Integer.digits(), which returns a digit list.
 
 ## Related Topics
 
@@ -47,5 +93,5 @@ assert g.is_prime(97) and g.next_prime(97) == 101
 
 ## References
 
-- [gmpy2 documentation](https://gmpy2.readthedocs.io/en/latest/)
-- [Integer functions](https://gmpy2.readthedocs.io/en/latest/mpz.html)
+- [gmpy2 Documentation](https://gmpy2.readthedocs.io/en/latest/)
+- [Integer Functions](https://gmpy2.readthedocs.io/en/latest/mpz.html)

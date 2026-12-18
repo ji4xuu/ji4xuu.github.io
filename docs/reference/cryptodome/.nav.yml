@@ -1,0 +1,11 @@
+append_unmatched: true
+nav:
+  - index.md
+  - number-utilities.md
+  - byte-utilities.md
+  - randomness.md
+  - hashing-and-hmac.md
+  - symmetric-ciphers.md
+  - asymmetric-cryptography.md
+  - signatures.md
+  - key-derivation.md
