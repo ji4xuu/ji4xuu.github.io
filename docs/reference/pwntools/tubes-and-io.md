@@ -1,70 +1,74 @@
 # Tubes and Input/Output
 
-A tube provides a buffered byte-oriented interface for exchanging data with a stream. These examples use a child Python program running locally and demonstrate waiting for delimiters, sending lines and reading fixed-length records.
+Pwntools tubes provide a buffered byte-oriented interface for communicating with streams, local processes, and authorized network services.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `tube.send(data), tube.sendline(data)` | Send bytes directly or append the tube's line ending before sending. |
-| `tube.recv(numb, timeout=...)` | Read up to the requested number of bytes when available. |
-| `tube.recvn(numb, timeout=...)` | Read exactly the requested number of bytes or return empty bytes on timeout. |
-| `tube.recvline(drop=False, timeout=...)` | Read one line, optionally removing the delimiter. |
-| `tube.recvuntil(delims, drop=False, timeout=...)` | Read through a specified delimiter or one of several delimiters. |
-| `tube.recvall(timeout=...)` | Collect remaining output until EOF or timeout and close the tube. |
-| `tube.can_recv(timeout=0), tube.settimeout(seconds)` | Check available input or set the default read timeout. |
-| `tube.unrecv(data)` | Put bytes back at the front of the receive buffer. |
-| `tube.shutdown('send'), tube.close()` | Close the sending direction or close the tube. |
+| `io.send(data)` | Send bytes. |
+| `io.sendline(data)` | Send bytes followed by a newline. |
+| `io.recv(n)` | Receive up to n bytes. |
+| `io.recvn(n)` | Receive exactly n bytes. |
+| `io.recvline()` | Receive one line. |
+| `io.recvline(drop=True)` | Receive a line without its delimiter. |
+| `io.recvuntil(delim)` | Receive through a delimiter. |
+| `io.recvall()` | Receive remaining output and close the tube. |
+| `io.can_recv(timeout=...)` | Check whether input is available. |
+| `io.settimeout(seconds)` | Set the default timeout. |
+| `io.shutdown("send")` | Close the sending direction. |
+| `io.close()` | Close the tube. |
 
-## Examples
-
-### Read a local prompt and respond
+## Sending and Receiving
 
 ```python
+from pwn import *
 import sys
-from pwnlib.context import context
-from pwnlib.tubes.process import process, PIPE
 
-program = "print('ready>', end='', flush=True); text=input(); print('received=' + text)"
-with context.local(log_level="error", timeout=3):
-    with process([sys.executable, "-u", "-c", program], stdin=PIPE, stdout=PIPE) as child:
-        assert child.recvuntil(b"ready>", timeout=3) == b"ready>"
-        child.sendline(b"sample")
-        assert child.recvline(drop=True, timeout=3) == b"received=sample"
+program = "text=input(); print(text.upper())"
+
+with process([sys.executable, "-u", "-c", program]) as io:
+    io.sendline(b"hello")
+
+    result = io.recvline(timeout=3)
+    print(result)                 # b'HELLO\n'
 ```
 
-### Read a fixed-length binary record
+## Receive Operations
+
+| Method | Use |
+| --- | --- |
+| `recv(n)` | Available data, up to n bytes. |
+| `recvn(n)` | Fixed-length binary records. |
+| `recvline()` | Line-oriented output. |
+| `recvuntil(delim)` | Delimiter-based records. |
+| `recvall()` | Remaining output from a finite stream. |
+
+## Bytes and Strings
 
 ```python
-import sys
-from pwnlib.context import context
-from pwnlib.tubes.process import process, PIPE
+text = "hello"
+data = text.encode()
 
-program = "import sys; sys.stdout.buffer.write(bytes([3]) + b'abc')"
-with context.local(log_level="error", timeout=3):
-    with process([sys.executable, "-u", "-c", program], stdout=PIPE) as child:
-        length = child.recvn(1, timeout=3)
-        assert length == bytes([3])
-        assert child.recvn(length[0], timeout=3) == b"abc"
-        assert child.recvall(timeout=3) == b""  # remaining output is empty
+text = data.decode()
 ```
 
 ## Common Mistakes
 
-- Use byte strings for tube data. Encode text explicitly when a local protocol specifies an encoding.
-- `recv(n)` can return fewer than n bytes. Use `recvn(n)` for a known fixed-length record.
-- A timeout returns empty bytes for buffered receive operations such as `recvn` and `recvuntil`; partially received data may remain buffered. EOF before a required record can raise `EOFError`.
-- Check that the expected delimiter was received before sending a response. A child may block waiting on input, so use bounded timeouts and context managers.
+- `sendline()` appends a newline; `send()` does not.
+- `recv(n)` does not guarantee n bytes.
+- Receive operations generally return bytes.
+- An empty result may indicate a timeout.
+- EOF may raise EOFError.
+- `recvall()` closes the tube after collecting its output.
+- Use bounded timeouts when reading from a stream.
+- Only connect to services you are authorized to use.
 
 ## Related Topics
 
 - [Local Process Interaction](local-process-interaction.md)
-- [Context and Configuration](context-and-configuration.md)
 - [Packing and Unpacking](packing-and-unpacking.md)
-- [Python Input and Output](../python/core/input-and-output.md)
-- [Python io](../python/standard-library/filesystem/io.md)
 
 ## Official References
 
-- [Tube API](https://docs.pwntools.com/en/stable/tubes.html#pwnlib.tubes.tube.tube)
-- [Tube source in 4.15.0](https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/tubes/tube.py)
+- [Tube API](https://docs.pwntools.com/en/stable/tubes.html)

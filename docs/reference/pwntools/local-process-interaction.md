@@ -1,73 +1,93 @@
 # Local Process Interaction
 
-`pwnlib.tubes.process.process` launches a local program and exposes its input and output through a tube. Use explicit argument lists, controlled input, and a bounded wait for child process completion.
+The process interface launches a local program and exposes its input and output as a tube.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `process(argv, shell=False, cwd=None, env=None)` | Start the named local program with its arguments, optional working directory and environment. |
-| `stdin=PIPE, stdout=PIPE` | Use ordinary operating-system pipes for input and output. |
-| `stdout=PTY, stderr=STDOUT` | Select a pseudo-terminal for output or combine standard error with standard output. |
-| `child.pid` | Inspect the process ID of the child you launched. |
-| `child.poll(block=False)` | Return an exit code when the child has exited, or `None` if it is running. |
-| `child.wait_for_close(timeout=...)` | Wait for the child tube to close within the allotted time. |
-| `child.shutdown('send'), child.recvall(timeout=...)` | Signal end of input on a pipe and retrieve the remaining output. |
-| `with process(...) as child` | Scope the child's resources and close the tube on exit. |
+| `process(argv)` | Launch a local program. |
+| `process(argv, cwd=directory)` | Set the working directory. |
+| `process(argv, env=environment)` | Specify environment variables. |
+| `with process(...) as io` | Manage process resources automatically. |
+| `io.pid` | Child process ID. |
+| `io.poll()` | Exit status, or None while running. |
+| `io.wait_for_close(timeout=...)` | Wait for tube closure. |
+| `io.shutdown("send")` | Signal end of input. |
+| `io.close()` | Close the process tube. |
 
-## Examples
-
-### Pass explicit arguments and environment values
+## Starting a Local Process
 
 ```python
-import os
+from pwn import *
 import sys
-from tempfile import TemporaryDirectory
-from pwnlib.context import context
-from pwnlib.tubes.process import process, PIPE
 
-program = "import os, sys; print(sys.argv[1], os.environ['DEMO_LABEL'])"
-environment = {**os.environ, "DEMO_LABEL": "notes"}
+# Python script using the current interpreter
+io = process([sys.executable, "-u", "demo.py"])
 
-with TemporaryDirectory() as directory, context.local(log_level="error"):
-    with process([sys.executable, "-u", "-c", program, "sample"],
-                 cwd=directory, env=environment, stdout=PIPE) as child:
-        assert child.pid > 0
-        assert child.recvall(timeout=3).strip() == b"sample notes"
-        assert child.poll(block=True) == 0
+# Python script with an explicit command
+io = process(["python3", "-u", "demo.py"])
+
+# Sage script requiring the Sage preparser
+io = process(["sage", "demo.sage"])
 ```
 
-### Signal the end of standard input
+For a regular Python file importing SageMath:
 
 ```python
-import sys
-from pwnlib.context import context
-from pwnlib.tubes.process import process, PIPE
+# demo.py
+from sage.all import *
 
-program = "import sys; data=sys.stdin.buffer.read(); sys.stdout.buffer.write(data.upper())"
-with context.local(log_level="error"):
-    with process([sys.executable, "-u", "-c", program], stdin=PIPE, stdout=PIPE) as child:
-        child.send(b"hello")
-        child.shutdown("send")
-        assert child.recvall(timeout=3) == b"HELLO"
-        assert child.poll(block=True) == 0
+print(ZZ(5)**2)
+```
+
+Run it using the Python interpreter from the SageMath environment.
+
+## Commands and Arguments
+
+Each item in the argument list represents a separate command-line argument.
+
+```python
+io = process([sys.executable, "-u", "demo.py", "10"])
+```
+
+The `-u` option disables Python output buffering.
+
+
+## Passing Arguments
+
+```python
+program = "import sys; print(sys.argv[1])"
+
+with process([sys.executable, "-u", "-c",
+              program, "sample"]) as io:
+    print(io.recvall(timeout=3))
+```
+
+## Process Lifecycle
+
+```python
+with process([sys.executable, "-u", "-c", "print(123)"]) as io:
+    print(io.pid)
+    print(io.recvall(timeout=3))
+    print(io.poll())
 ```
 
 ## Common Mistakes
 
-- Pass arguments separately with `shell=False`. This avoids unintended shell parsing of argument values.
-- A pipe and a pseudo-terminal have different buffering behavior. Use `-u` for unbuffered Python children and explicitly flush output when a prompt lacks a newline.
-- Standard error is commonly merged into the tube output. Select the intended handling when parsing structured output.
-- A child reading to EOF requires the sending pipe to close before it can finish. Always bound I/O waits and allow the context manager to release resources.
+- Prefer explicit argument lists over shell command strings.
+- Child output buffering can affect when bytes become available.
+- Python's `-u` option enables unbuffered output.
+- Standard error may be merged with standard output.
+- Programs reading until EOF require the input direction to be closed.
+- Use context managers and bounded I/O timeouts.
 
 ## Related Topics
 
 - [Tubes and Input/Output](tubes-and-io.md)
 - [Logging and Debugging](logging-and-debugging.md)
 - [Python subprocess](../python/standard-library/system-and-cli/subprocess.md)
-- [Python sys](../python/standard-library/system-and-cli/sys.md)
 
 ## Official References
 
-- [Local process API](https://docs.pwntools.com/en/stable/tubes/processes.html)
-- [Process source in 4.15.0](https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/tubes/process.py)
+- [Local Process API](https://docs.pwntools.com/en/stable/tubes/processes.html)

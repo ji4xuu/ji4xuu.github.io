@@ -1,69 +1,83 @@
 # Packing and Unpacking
 
-`pwnlib.util.packing` converts integers to bytes and back using context-aware word sizes, endianness and signedness. Choose these settings explicitly when reading or writing binary records.
+Pwntools provides integer serialization and deserialization with configurable width, endianness, and signedness.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Packing | Unpacking | Width |
+| --- | --- | --- |
+| `p8(n)` | `u8(data)` | 1 byte |
+| `p16(n)` | `u16(data)` | 2 bytes |
+| `p32(n)` | `u32(data)` | 4 bytes |
+| `p64(n)` | `u64(data)` | 8 bytes |
+
+| Syntax or API | Result |
 | --- | --- |
-| `p8(n), p16(n), p32(n), p64(n)` | Pack an integer into 1, 2, 4, or 8 bytes. |
-| `u8(data), u16(data), u32(data), u64(data)` | Unpack bytes of the matching width into an integer. |
-| `endianness='little' or 'big'` | Override byte order on context-aware packing operations. |
-| `sign=True or False` | Select signed or unsigned interpretation. |
-| `pack(n, word_size=..., endianness=..., sign=...)` | Pack a value at a specified bit width. |
-| `unpack(data, word_size=..., endianness=..., sign=...)` | Read one integer from bytes at the specified bit width. |
-| `unpack_many(data, word_size=...)` | Interpret a buffer as successive integer words. |
-| `make_packer(word_size=..., endianness=..., sign=...)` | Return a packer with its representation settings fixed at creation. |
+| `pack(n, word_size=..., endianness=..., sign=...)` | Pack an integer with custom settings. |
+| `unpack(data, word_size=...)` | Unpack an integer. |
+| `unpack_many(data, word_size=...)` | Unpack successive integer records. |
+| `endianness="little"` | Little-endian byte order. |
+| `endianness="big"` | Big-endian byte order. |
+| `sign=True` | Signed integer representation. |
 
-## Examples
-
-### Fixed-width records
+## Packing
 
 ```python
-from pwnlib.util.packing import p8, p16, p32, p64, u8, u16, u32
+from pwn import *
 
-assert p16(0x1234, endianness="big").hex() == "1234"
-assert p32(0x1234, endianness="little").hex() == "34120000"
-assert len(p64(7, endianness="little")) == 8
-assert u16(bytes.fromhex("1234"), endianness="big") == 4660
-assert u32(bytes.fromhex("34120000"), endianness="little") == 4660
+n = 0x1234
 
-assert p8(-1, sign=True).hex() == "ff"
-assert u8(bytes.fromhex("ff"), sign=True) == -1
-assert u8(bytes.fromhex("ff"), sign=False) == 255
+p16(n, endianness="little").hex()  # 3412
+p16(n, endianness="big").hex()     # 1234
+
+p32(n, endianness="little").hex()  # 34120000
+p32(n, endianness="big").hex()     # 00001234
+
+len(p64(n))                       # 8
 ```
 
-### Other integer widths and repeated records
+## Unpacking
 
 ```python
-from pwnlib.context import context
-from pwnlib.util.packing import pack, unpack, unpack_many, make_packer
+data = bytes.fromhex("34120000")
 
-with context.local(endian="big", signed=False):
-    data = pack(0x123456, word_size=24)
-    assert data.hex() == "123456"
-    assert unpack(data, word_size=24) == 0x123456
-    assert unpack_many(bytes.fromhex("000100020003"), word_size=16) == [1, 2, 3]
+u32(data, endianness="little")    # 0x1234
 
-encode = make_packer(16, endianness="big", sign=False)
-assert encode(42) == bytes.fromhex("002a")
+u16(bytes.fromhex("1234"),
+    endianness="big")             # 0x1234
+
+u8(b"\xff", sign=False)           # 255
+u8(b"\xff", sign=True)            # -1
+```
+
+## Custom Widths and Multiple Records
+
+```python
+data = pack(0x123456, word_size=24, endianness="big")
+
+unpack(data, word_size=24,
+       endianness="big")          # 0x123456
+
+data = bytes.fromhex("000100020003")
+unpack_many(data, word_size=16,
+            endianness="big")     # [1, 2, 3]
 ```
 
 ## Common Mistakes
 
-- `word_size` is measured in bits. Functions such as `u32` require exactly four bytes.
-- Unsigned and signed interpretations produce different results for bytes whose highest bit is set.
-- A value must fit the selected width and signedness. Packing out-of-range values raises an error.
-- Use Python's `struct` module when a binary record includes multiple differently typed fields or explicit format padding.
+- Packing functions use fixed byte widths.
+- `word_size` is measured in bits.
+- The input length must match the unpacking width.
+- Endianness defaults depend on the Pwntools context.
+- Negative integers require an appropriate signed representation.
+- Packing is binary serialization, not hexadecimal text formatting.
 
 ## Related Topics
 
-- [Context and Configuration](context-and-configuration.md)
 - [Byte Manipulation](byte-manipulation.md)
-- [Python struct](../python/standard-library/encoding-and-binary-data/struct.md)
+- [Context and Configuration](context-and-configuration.md)
 - [Python Strings and Bytes](../python/core/strings-and-bytes.md)
 
 ## Official References
 
-- [Packing and unpacking](https://docs.pwntools.com/en/stable/util/packing.html)
-- [Packing source in 4.15.0](https://github.com/Gallopsled/pwntools/blob/4.15.0/pwnlib/util/packing.py)
+- [Packing and Unpacking](https://docs.pwntools.com/en/stable/util/packing.html)
