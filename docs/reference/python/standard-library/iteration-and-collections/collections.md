@@ -1,51 +1,95 @@
 # collections
 
-`collections` provides specialized containers that express common counting, grouping, and queue operations more directly than general-purpose containers.
+`collections` provides specialized containers for counting, grouping, queues, and other common data-processing patterns.
 
 ## Quick Reference
 
 | Syntax or API | Result and behavior |
 | --- | --- |
-| `Counter(iterable_or_mapping)` | Dictionary-like tally. Missing keys read as zero. |
-| `counter.most_common(n=None), counter.update(iterable)` | List of `(value, count)` pairs by frequency, or increment counts. |
-| `defaultdict(factory)` | Dict that calls the factory for missing keys accessed via subscription. |
-| `deque(iterable=(), maxlen=None)` | Double-ended queue with optional bounded capacity. |
-| `deque.appendleft(x), popleft(), rotate(n=1)` | Insert at left, remove and return leftmost item, or rotate in place. |
+| `Counter(iterable_or_mapping)` | Count occurrences. Missing keys return zero. |
+| `c.most_common(n=None)` | Return `(element, count)` pairs ordered by frequency. |
+| `c.update(iterable)` | Add occurrences to existing counts. |
+| `c.subtract(iterable)` | Subtract occurrences from existing counts. |
+| `c.elements()` | Iterate over elements according to their positive counts. |
+| `c.total()` | Return the sum of all counts (Python 3.10+). |
+| `defaultdict(factory)` | Create missing values using a default factory. |
+| `deque(iterable=(), maxlen=None)` | Create a double-ended queue. |
+| `q.append(x), q.appendleft(x)` | Insert at the right or left end. |
+| `q.pop(), q.popleft()` | Remove and return an item from either end. |
+| `q.rotate(n=1)` | Rotate right for positive `n`, left for negative `n`. |
 | `namedtuple(typename, field_names)` | Create a tuple subclass with named fields. |
-| `ChainMap(*maps)` | Present multiple dictionaries as one mapping. Writes target the first. |
+| `ChainMap(*maps)` | Combine multiple mappings into a single lookup view. |
 
-## Examples
+## Counter
 
 ```python
-from collections import Counter, defaultdict, deque, namedtuple
+from collections import Counter
 
-assert Counter("banana").most_common(2) == [("a", 3), ("n", 2)]
-assert Counter("abc")["z"] == 0
+counts = Counter("banana")
+
+assert counts["a"] == 3
+assert counts["z"] == 0
+assert counts.most_common(2) == [("a", 3), ("n", 2)]
+
+counts.update("ab")
+assert counts["a"] == 4
+
+counts.subtract("an")
+assert counts["a"] == 3
+
+assert counts.total() == 6
+```
+
+## defaultdict
+
+```python
+from collections import defaultdict
+
 groups = defaultdict(list)
+
 for key, value in [("x", 1), ("y", 2), ("x", 3)]:
     groups[key].append(value)
+
 assert dict(groups) == {"x": [1, 3], "y": [2]}
-queue = deque([1, 2], maxlen=2)
-queue.append(3)
-assert list(queue) == [2, 3]
-assert queue.popleft() == 2
-Point = namedtuple("Point", "x y")
-assert Point(1, 2).x == 1
+
+counts = defaultdict(int)
+
+for char in "banana":
+    counts[char] += 1
+
+assert counts["a"] == 3
+```
+
+## deque
+
+```python
+from collections import deque
+
+queue = deque([1, 2, 3])
+
+queue.appendleft(0)
+queue.append(4)
+
+assert queue.popleft() == 0
+assert queue.pop() == 4
+
+queue.rotate(1)
+assert list(queue) == [3, 1, 2]
 ```
 
 ## Common Mistakes
 
-- `defaultdict.get(key)` behaves like ordinary `dict.get` and does not call the default factory.
-- Assigning a Counter key to zero does not remove it. Delete the key if absence matters.
-- `deque` supports efficient appends and pops at both ends. Indexing the middle is slower than indexing a list.
-- A deque with `maxlen` silently discards items from the opposite end when appended beyond capacity.
+- `defaultdict.get(key)` does not invoke the default factory.
+- Setting a `Counter` entry to zero does not remove its key.
+- Unlike ordinary dictionaries, `Counter.update()` adds counts instead of simply replacing values.
+- `deque` provides efficient insertion and removal at both ends, but accessing middle elements is slower than list indexing.
+- A bounded deque silently discards elements from the opposite end when its capacity is exceeded.
 
 ## Related Topics
 
 - [Collections](../../core/collections.md)
 - [itertools](itertools.md)
-- [Classes and Objects](../../core/classes-and-objects.md)
 
 ## References
 
-- [collections — Python documentation](https://docs.python.org/3.12/library/collections.html)
+- [collections — Python Documentation](https://docs.python.org/3.12/library/collections.html)
