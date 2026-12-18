@@ -1,66 +1,54 @@
 # Sage Syntax and the Preparser
 
-SageMath 10.9 supports both preparsed Sage scripts and ordinary Python scripts that import Sage objects. The preparser rewrites certain mathematical notation before Python executes it. Choose the file type deliberately and keep portable Python code explicit.
+This reference uses SageMath 10.9 through standard Python files (`.py`). Unlike `.sage` files, ordinary Python files do not use the Sage preparser.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
-| --- | --- |
-| `sage file.sage` | Run a script through the Sage preparser and then execute it. |
-| `python file.py` | Run plain Python in the activated SageMath environment. |
-| `from sage.all import ZZ, QQ, PolynomialRing` | Import Sage constructors into a normal Python module. |
-| `R.<x> = PolynomialRing(QQ)` | Sage-only declaration combining ring construction and generator binding. |
-| `R = PolynomialRing(QQ, 'x'); x = R.gen()` | Equivalent syntax that works in an ordinary Python file. |
-| `2^10 / 3` | In preparsed Sage syntax, compute an exact rational power and division. |
-| `ZZ(2)**10 / ZZ(3)` | Explicit exact Sage arithmetic in standard Python syntax. |
-| `preparse(source)` | From `sage.repl.preparse`, show the Python source produced from Sage syntax. |
+| Operation | Sage syntax (`.sage`) | Standard Python (`.py`) |
+| --- | --- | --- |
+| Import Sage | Automatic | `from sage.all import *` |
+| Execution | `sage file.sage` | `python file.py` |
+| Exponentiation | `a^b` | `a**b` |
+| Integer literal | `2` (Sage Integer) | `2` (Python int) |
+| Sage integer | `2` | `ZZ(2)` or `Integer(2)` |
+| Exact rational | `1/3` | `QQ(1)/3` |
+| Polynomial generator | `R.<x> = PolynomialRing(QQ)` | `R = PolynomialRing(QQ, "x"); x = R.gen()` |
 
-## Examples
-
-Save this block as a `.sage` file or run it in the Sage prompt.
+## Standard Python Examples
 
 ```python
-# Sage preparser syntax (.sage file or Sage REPL)
-assert parent(3) is ZZ
-assert parent(1/3) is QQ
-assert 2^5 == 32
-assert 2^^5 == 7  # Sage preparser spelling for XOR
+from sage.all import *
 
-R.<x> = PolynomialRing(QQ)
-assert x.parent() is R
-assert (x^2 + 2*x + 1) == (x + 1)^2
-assert R.gen() == x
-```
-
-Save this equivalent block as a `.py` file and run it with the Python interpreter from the SageMath environment.
-
-```python
-from sage.all import ZZ, QQ, PolynomialRing
-from sage.repl.preparse import preparse
-
+# Native Python arithmetic
 assert type(3) is int
 assert type(1 / 3) is float
-assert (ZZ(1) / ZZ(3)).parent() is QQ
 assert 2**5 == 32
 assert 2 ^ 5 == 7
 
+# Sage arithmetic
+n = ZZ(3)
+q = QQ(1) / 3
+
+assert n.parent() is ZZ
+assert q.parent() is QQ
+
+# Polynomial ring
 R = PolynomialRing(QQ, "x")
 x = R.gen()
-assert (x**2 + 2*x + 1) == (x + 1)**2
-assert "**" in preparse("2^5")
+
+f = x**2 + 2*x + 1
+
+assert f == (x + 1)**2
 ```
-
-## Explanation
-
-The preparser turns ordinary integer literals into Sage `Integer` objects and decimal literals into Sage real numbers. In `.py` files, integer and decimal literals remain native Python values unless converted explicitly.
-Sage syntax is convenient for interactive mathematics and `.sage` scripts. Standard Python syntax is appropriate for importable modules and tools that parse Python source.
 
 ## Common Mistakes
 
-- `^` is exponentiation in preparsed Sage and XOR in plain Python. Use `**` for exponentiation in portable Python scripts.
-- `R.<x>` cannot be parsed by Python's normal parser. Use `PolynomialRing(..., 'x')` and `.gen()` in `.py` files.
-- `QQ(1/3)` in a plain Python file passes an already rounded float to Sage. Use `QQ(1)/3` or `QQ('1/3')` to specify the exact rational directly.
-- The active interpreter matters. Check `sage --version` and use the Python executable belonging to that environment.
+- Use `**` for exponentiation. In ordinary Python, `^` is the XOR operator.
+- Python integer literals remain native `int` objects, even after importing SageMath.
+- Python division between two native integers returns a float.
+- Avoid `QQ(1/3)` because the division happens before conversion. Use `QQ(1)/3` or `QQ("1/3")`.
+- The generator declaration `R.<x>` is only available through the Sage preparser.
+- Use the Python interpreter belonging to the SageMath environment.
 
 ## Related Topics
 
@@ -70,6 +58,5 @@ Sage syntax is convenient for interactive mathematics and `.sage` scripts. Stand
 
 ## Official References
 
-- [Sage preparser](https://doc.sagemath.org/html/en/reference/repl/sage/repl/preparse.html)
-- [Invoking Sage](https://doc.sagemath.org/html/en/reference/repl/options.html)
-- [Sage tutorial](https://doc.sagemath.org/html/en/tutorial/)
+- [Sage Preparser](https://doc.sagemath.org/html/en/reference/repl/sage/repl/preparse.html)
+- [Sage Tutorial](https://doc.sagemath.org/html/en/tutorial/)

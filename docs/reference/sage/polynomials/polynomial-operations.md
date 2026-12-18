@@ -1,76 +1,105 @@
 # Polynomial Arithmetic, Evaluation, and Roots
 
-Polynomial operations take place in the element's parent. Division algorithms, factorization and root finding depend on both the variables and the coefficient domain.
+Polynomial arithmetic, division, factorization, and root finding depend on the coefficient domain.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `f + g, f * g, f**n` | Perform addition, multiplication, or nonnegative integer powering in the ring. |
-| `f.quo_rem(g), f // g, f % g` | Compute quotient and remainder where polynomial division is supported. |
-| `f.gcd(g), f.xgcd(g)` | Compute the GCD and, for supported univariate domains, a Bézout relation. |
-| `f.degree(), f.leading_coefficient(), f.monic()` | Inspect degree and leading coefficient or normalize to a monic polynomial. |
-| `f.derivative(), f.derivative(x)` | Differentiate in the univariate or selected multivariate variable. |
-| `f(value), g(xval,yval), g.subs({x:value})` | Evaluate at arguments or substitute selected variables. |
-| `f.roots(multiplicities=True), f.roots(multiplicities=False)` | Return root/multiplicity pairs or distinct roots in the requested domain. |
-| `f.factor(), f.is_irreducible()` | Factor over the coefficient ring or test irreducibility. |
-| `factorization.unit(), factorization.value()` | Read the leading unit or reconstruct the factored polynomial. |
+| `f + g, f - g, f * g, f**n` | Polynomial arithmetic. |
+| `f.quo_rem(g)` | Quotient and remainder. |
+| `f // g, f % g` | Quotient or remainder. |
+| `f.gcd(g), f.xgcd(g)` | GCD and extended GCD where supported. |
+| `f.degree(), f.leading_coefficient()` | Degree and leading coefficient. |
+| `f.monic()` | Normalize to a monic polynomial. |
+| `f.derivative(), f.derivative(x)` | Derivative or partial derivative. |
+| `f(value), g(a, b)` | Evaluate a polynomial. |
+| `g.subs({x: a})` | Substitute selected variables. |
+| `f.roots()` | Root and multiplicity pairs. |
+| `f.roots(multiplicities=False)` | Distinct roots. |
+| `f.factor(), f.is_irreducible()` | Factorization and irreducibility test. |
 
-## Examples
-
-Inspect quotient, remainder, GCD, evaluation and multiplicities over QQ.
+## Arithmetic and Division
 
 ```python
-from sage.all import QQ, PolynomialRing
+from sage.all import *
 
 R = PolynomialRing(QQ, "x")
 x = R.gen()
-f = (x - 2)**2 * (x + 1)
-g = x - 2
-q, r = f.quo_rem(g)
-assert r == 0 and q*g == f
-assert f % g == 0
-assert f.gcd((x-2)*(x+3)) == x-2
-assert f.derivative() == 3*x**2 - 6*x
-assert f(2) == 0
-assert dict(f.roots()) == {-1: 1, 2: 2}
-assert set(f.roots(multiplicities=False)) == {-1, 2}
-assert f.factor().value() == f
+
+f = x**2 - 1
+g = x - 1
+
+q, r = f.quo_rem(g)               # (x + 1, 0)
+f // g                            # x + 1
+f % g                             # 0
+f.gcd(g)                          # x - 1
+
+d, s, t = f.xgcd(g)
+assert s*f + t*g == d
+
+h = 3*x**2 + 6*x + 3
+h.leading_coefficient()           # 3
+h.monic()                         # x^2 + 2*x + 1
 ```
 
-Evaluate a multivariate polynomial or substitute only selected variables.
+## Evaluation and Differentiation
 
 ```python
-from sage.all import QQ, PolynomialRing
+f = x**3 + 2*x + 1
+
+f(2)                              # 13
+f.derivative()                    # 3*x^2 + 2
 
 R = PolynomialRing(QQ, names=("x", "y"))
 x, y = R.gens()
+
 g = x**2 + x*y + 2*y
-assert g(2, 3) == 16
-assert g.subs({x: 2}) == 4 + 4*y
-assert g.derivative(x) == 2*x + y
-assert g.derivative(y) == x + 2
+
+g(2, 3)                           # 16
+g.subs({x: 2})                    # 4*y + 4
+g.derivative(x)                   # 2*x + y
+g.derivative(y)                   # x + 2
 ```
 
-## Explanation
+## Roots and Factorization
 
-The identity $f=qg+r$ describes division with remainder. Over a field, the usual univariate algorithm produces a remainder of smaller degree than the nonzero divisor.
-`roots()` returns roots expressible in the requested domain. The polynomial's factorization over one coefficient ring can differ from its factorization over an extension.
+```python
+R = PolynomialRing(QQ, "x")
+x = R.gen()
+
+f = (x - 2)**2 * (x + 1)
+
+f.roots()                         # Root/multiplicity pairs
+f.roots(multiplicities=False)     # Distinct roots
+dict(f.roots())                   # {-1: 1, 2: 2}
+
+fac = f.factor()
+list(fac)                         # Factor/exponent pairs
+fac.unit()                        # Constant factor
+fac.value()                       # Original polynomial
+
+for g, e in fac:
+    print(g, e)
+
+(x**2 + 1).is_irreducible()       # True over QQ
+```
 
 ## Common Mistakes
 
-- A nonzero leading coefficient need not be invertible over `ZZ` or a composite residue ring. Polynomial division and normalization may require a broader domain.
-- `roots()` may return fewer values than the degree, including no roots in the base field. Inspect multiplicities and choose a larger field when appropriate.
-- Factorization and irreducibility are properties relative to a domain. A polynomial irreducible over `QQ` can split over another field.
-- Root list ordering and factor ordering may vary. Compare roots as sets or maps when order is irrelevant.
+- Polynomial division requires suitable coefficient arithmetic.
+- `roots()` searches within the specified coefficient domain by default.
+- An empty root list does not imply irreducibility.
+- Root and factor ordering should not be assumed.
+- `f / g` may produce a fraction field element; use `quo_rem()` for polynomial division.
+- `roots()` here concerns univariate polynomials, not multivariate systems.
 
 ## Related Topics
 
 - [Polynomial Ring Construction](polynomial-rings.md)
 - [Changing Coefficient Domains](coefficient-domains.md)
-- [Finite Fields and Extensions](../rings-and-fields/finite-fields.md)
 
 ## Official References
 
-- [Polynomial element reference](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_element.html)
-- [Multivariate polynomial elements](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/multi_polynomial.html)
+- [Univariate Polynomial Elements](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_element.html)
+- [Multivariate Polynomial Elements](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/multi_polynomial.html)

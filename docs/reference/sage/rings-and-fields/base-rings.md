@@ -1,68 +1,78 @@
 # The Integer Ring and Rational Field
 
-`ZZ` is the parent of Sage integers and `QQ` is the field of rational numbers. Selecting one as a coefficient domain changes which inverses exist, what division means, and which algorithms are applicable.
+`ZZ` represents the integer ring, while `QQ` represents the rational field. Both provide exact arithmetic.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `ZZ, QQ` | Canonical integer ring and rational field parents. |
-| `ZZ(x), QQ(x)` | Construct elements in the requested ring or field when conversion is defined. |
-| `R.zero(), R.one(), R.characteristic()` | Return additive identity, multiplicative identity, and characteristic. |
-| `R.is_ring(), R.is_field(), R.is_exact()` | Inspect parent properties. |
-| `R.fraction_field()` | Construct the fraction field of an integral domain. |
-| `R['x']`, `PolynomialRing(R, 'x')` | Use the parent as the coefficient ring of a polynomial ring. |
-| `matrix(R, rows), vector(R, entries)` | Build algebraic linear objects over the selected coefficient domain. |
-| `a.is_unit()` | Test whether an element has an inverse inside its parent. |
+| `ZZ, QQ` | Integer ring and rational field. |
+| `ZZ(x), QQ(x)` | Construct an element in the specified domain. |
+| `x.parent()` | Return the mathematical parent of an element. |
+| `R.zero(), R.one()` | Additive and multiplicative identities. |
+| `R.characteristic()` | Ring characteristic. |
+| `R.is_field(), R.is_exact()` | Inspect algebraic properties. |
+| `R.fraction_field()` | Fraction field of an integral domain. |
+| `a.is_unit()` | Test invertibility within its parent. |
+| `R['x'], PolynomialRing(R, 'x')` | Polynomial ring over R. |
+| `matrix(R, rows), vector(R, entries)` | Matrix or vector over R. |
 
-## Examples
-
-Compare algebraic properties, identities, and units.
+## Basic Operations
 
 ```python
-from sage.all import ZZ, QQ
+from sage.all import *
 
-assert ZZ.characteristic() == QQ.characteristic() == 0
-assert not ZZ.is_field() and QQ.is_field()
-assert ZZ.is_exact() and QQ.is_exact()
-assert ZZ.zero().parent() is ZZ
-assert QQ.one().parent() is QQ
-assert ZZ.fraction_field() is QQ
-assert ZZ(-1).is_unit()
-assert not ZZ(2).is_unit()
-assert QQ(2).is_unit()
+a = ZZ(5)
+b = QQ(5)
+
+a.parent()                        # Integer Ring
+b.parent()                        # Rational Field
+
+ZZ.is_field()                     # False
+QQ.is_field()                     # True
+
+ZZ.characteristic()               # 0
+QQ.characteristic()               # 0
+
+ZZ.fraction_field()               # Rational Field
+
+ZZ(-1).is_unit()                  # True
+ZZ(2).is_unit()                   # False
+QQ(2).is_unit()                   # True
+
+(ZZ(1) / ZZ(2)).parent()          # Rational Field
 ```
 
-The same mathematical coefficients can define objects over different domains.
+## Coefficient Domains
 
 ```python
-from sage.all import ZZ, QQ, PolynomialRing, matrix
+from sage.all import *
 
 R = PolynomialRing(ZZ, "x")
 S = PolynomialRing(QQ, "x")
+
 x = R.gen()
 f = x**2 + 2
-assert f.parent().base_ring() is ZZ
-assert S(f).parent().base_ring() is QQ
+
+f.parent()                        # Polynomial ring over ZZ
+g = S(f)                          # Convert polynomial to QQ
+g.base_ring()                     # Rational Field
 
 A = matrix(ZZ, [[2, 0], [0, 3]])
-Aq = A.change_ring(QQ)
-assert A.base_ring() is ZZ
-assert Aq.base_ring() is QQ
-assert Aq.inverse().base_ring() is QQ
+B = A.change_ring(QQ)
+
+A.base_ring()                     # Integer Ring
+B.base_ring()                     # Rational Field
+B.inverse()                       # Exact rational matrix
 ```
-
-## Explanation
-
-An integral domain admits a fraction field. For integers that field is `QQ`, where every nonzero element is invertible. Over `ZZ`, the units are only $1$ and $-1$.
-Many polynomial or matrix algorithms assume a field so they can divide by nonzero leading coefficients or pivots. Changing to `QQ` is a mathematical change of domain and can introduce rational coefficients.
 
 ## Common Mistakes
 
-- `ZZ` and `QQ` are parent objects, while `ZZ(2)` and `QQ(2)` are elements.
-- A division that is possible over `QQ` may leave the integer ring even if the inputs are integers.
-- Use explicit coefficient domains for matrices and polynomials rather than relying on inference.
-- Changing to an approximate real field trades exact identities and arithmetic for finite precision.
+- `ZZ` is a ring, while `ZZ(2)` is an element.
+- Only 1 and -1 are units in ZZ.
+- Every nonzero rational number is a unit in QQ.
+- Division of Sage integers may produce a rational.
+- Explicitly specify the coefficient domain when constructing mathematical objects.
 
 ## Related Topics
 
@@ -72,5 +82,5 @@ Many polynomial or matrix algorithms assume a field so they can divide by nonzer
 
 ## Official References
 
-- [Integer ring](https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/integer_ring.html)
-- [Rational field](https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/rational_field.html)
+- [Integer Ring](https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/integer_ring.html)
+- [Rational Field](https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/rational_field.html)

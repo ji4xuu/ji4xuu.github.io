@@ -1,74 +1,92 @@
 # Zmod and Modular Rings
 
-`Zmod(n)` represents the quotient ring of integers modulo n. It is a field exactly when n is prime for n larger than one. With a composite modulus, units, zero divisors, and noninvertible elements must be distinguished.
+`Zmod(n)` represents the quotient ring ZZ/nZZ. For n > 1, this ring is a field if and only if n is prime.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `R = Zmod(n), Integers(n)` | Create the residue ring with positive modulus n. |
+| `Zmod(n), Integers(n)` | Construct a modular ring. |
 | `R(a), Mod(a, n)` | Construct a residue class. |
-| `R.order(), R.characteristic(), R.is_field()` | Inspect number of elements, characteristic, and field status. |
-| `a.parent(), a.lift()` | Inspect the residue ring and return an integer representative. |
-| `a + b, a * b, a**e` | Perform arithmetic within the ring. |
-| `a.is_unit(), a.is_zero()` | Test invertibility and equality to zero. A nonzero nonunit in `Zmod(n)` is a zero divisor. |
-| `~a, a.inverse_of_unit()` | Invert a unit (nonunits raise an exception). |
-| `a.multiplicative_order()` | Return the order of an invertible element in the multiplicative group. |
+| `R.order(), R.characteristic()` | Ring size and characteristic. |
+| `R.is_field()` | Test whether the ring is a field. |
+| `a.parent()` | Return the parent ring. |
+| `a.lift(), int(a)` | Extract an integer representative. |
+| `a.is_unit()` | Test invertibility. |
+| `a.is_zero()` | Test equality to zero. |
+| `~a, a**(-1)` | Invert a unit. |
+| `a.multiplicative_order()` | Multiplicative order of a unit. |
 
-## Examples
-
-Work in a composite residue ring and identify units.
+## Modular Ring Operations
 
 ```python
-from sage.all import ZZ, Zmod, Mod
+from sage.all import *
 
 R = Zmod(12)
-a, b = R(5), R(8)
-assert a.parent() is R
-assert (a + b).lift() == 1
-assert R(14) == R(2)
-assert Mod(14, 12) == R(2)
-assert R.order() == R.characteristic() == 12
-assert not R.is_field()
-assert a.is_unit() and not b.is_unit()
-assert R(4) * R(3) == R.zero()
-assert not b.is_unit() and not b.is_zero()
-assert a * (~a) == R.one()
-assert a.multiplicative_order() == 2
-assert a.lift().parent() is ZZ
+
+a = R(5)
+b = R(8)
+
+R(14)                             # 2
+Mod(14, 12)                       # 2
+
+a + b                             # 1
+a * b                             # 4
+a**2                              # 1
+
+a.parent()                        # Ring of integers modulo 12
+a.lift()                          # Sage integer 5
+int(a)                            # Python integer 5
+
+R.order()                         # 12
+R.characteristic()                # 12
+R.is_field()                      # False
 ```
 
-A prime modulus gives field arithmetic.
+## Units and Zero Divisors
 
 ```python
-from sage.all import Zmod
+a.is_unit()                       # True
+b.is_unit()                       # False
 
+~a                                # 5
+a.multiplicative_order()          # 2
+
+R(3) * R(4)                       # 0
+R(4).is_zero()                    # False
+
+# Prime modulus
 F = Zmod(11)
-assert F.is_field()
-x = F(7)
-assert x * x.inverse_of_unit() == F(1)
-assert F(3) / F(2) == F(7)
+F.is_field()                      # True
+F(3) / F(2)                       # 7
 ```
 
-## Explanation
+## Zmod vs GF
 
-In $\mathbb{Z}/n\mathbb{Z}$, a residue class of $a$ is a unit exactly when $\gcd(a,n)=1$. Multiplication by a nonunit need not be injective.
-For a composite modulus, algorithms requiring division by arbitrary nonzero pivots or leading coefficients may fail. Keep the ring explicit and use algorithms valid for that domain.
+| Construction | Order | Characteristic | Field? |
+| --- | --- | --- | --- |
+| `Zmod(7)` | 7 | 7 | Yes |
+| `GF(7)` | 7 | 7 | Yes |
+| `Zmod(9)` | 9 | 9 | No |
+| `GF(9, name="a")` | 9 | 3 | Yes |
+| `Zmod(12)` | 12 | 12 | No |
 
 ## Common Mistakes
 
-- `Zmod(n)` is well-defined for composite n. Do not assume every nonzero element has an inverse.
-- Do not force a composite residue ring to be treated as a field. A false field assumption can invalidate later computations.
-- `lift()` returns a representative, losing the modulus from the type. Keep the parent alongside the value if ring arithmetic will continue.
-- `Zmod(p**k)` and `GF(p**k)` are different algebraic objects when k is greater than one. The next page shows finite field extensions.
+- Not every nonzero element of a composite modular ring is invertible.
+- A residue class is a unit exactly when `gcd(a.lift(), n) == 1`.
+- `.lift()` removes the modular parent from the resulting value.
+- `~a` computes an inverse for modular elements but performs bitwise complement on native Python integers.
+- Isomorphic prime fields do not necessarily have identical Sage parents.
+- Never treat a composite modular ring as a field.
 
 ## Related Topics
 
-- [Modular Arithmetic, GCD, Inverses, and CRT](../number-theory/modular-arithmetic.md)
+- [Modular Arithmetic](../number-theory/modular-arithmetic.md)
 - [Finite Fields and Extensions](finite-fields.md)
 - [Ideals and Quotient Rings](../abstract-algebra/ideals-and-quotients.md)
 
 ## Official References
 
-- [Integer modular ring](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod_ring.html)
-- [Modular integer elements](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod.html)
+- [Integer Modular Ring](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod_ring.html)
+- [Modular Integer Elements](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/integer_mod.html)

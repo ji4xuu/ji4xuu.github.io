@@ -1,78 +1,100 @@
 # Modular Arithmetic, GCD, Inverses, and CRT
 
-Modular arithmetic reduces integers to congruence classes with a chosen modulus. GCD and Bézout coefficients characterize invertibility and the compatibility of systems of congruences.
+Sage provides exact arithmetic functions for divisibility, modular operations, and systems of congruences.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `gcd(a, b), gcd(values), lcm(a, b)` | Return greatest common divisor or least common multiple. |
-| `xgcd(a, b)` | Return (g, s, t) such that a*s + b*t == g. |
-| `inverse_mod(a, m), ZZ(a).inverse_mod(m)` | Return an integer inverse modulo m when gcd(a,m) = 1. |
-| `power_mod(a, e, m)` | Compute modular exponentiation without first constructing the full power. |
-| `crt(a, b, m, n)` | Return an integer satisfying two compatible residue equations. |
-| `crt(residues, moduli), CRT_list(residues, moduli)` | Combine a list of compatible congruences. |
-| `lcm(moduli)` | Compute the modulus describing all solutions for compatible integer congruences. |
-| `Zmod(m)(a), Mod(a, m)` | Construct an element of the residue ring when continuing arithmetic in that domain. |
-| `a_mod.lift()` | Return the canonical integer representative of a modular integer. |
+| `gcd(a, b), gcd(values)` | Greatest common divisor. |
+| `lcm(a, b), lcm(values)` | Least common multiple. |
+| `xgcd(a, b)` | Return `(g, s, t)` satisfying `a*s + b*t == g`. |
+| `inverse_mod(a, m)` | Modular inverse of a modulo m. |
+| `ZZ(a).inverse_mod(m)` | Integer method for modular inversion. |
+| `power_mod(a, e, m)` | Modular exponentiation. |
+| `crt(a, b, m, n)` | Combine two compatible congruences. |
+| `crt(residues, moduli)` | Combine multiple congruences. |
+| `CRT_list(residues, moduli)` | List-based CRT interface. |
+| `Mod(a, m), Zmod(m)(a)` | Construct a modular integer. |
+| `x.lift()` | Convert a modular integer to its integer representative. |
 
-## Examples
-
-Use extended GCD to check and verify an inverse.
+## GCD and Extended GCD
 
 ```python
-from sage.all import ZZ, gcd, xgcd, inverse_mod, power_mod
+from sage.all import *
+
+gcd(84, 30)                       # 6
+gcd([12, 18, 30])                 # 6
+lcm(12, 18)                       # 36
 
 a, b = ZZ(84), ZZ(30)
 g, s, t = xgcd(a, b)
-assert g == gcd(a, b) == 6
-assert a*s + b*t == g
 
-a, m = ZZ(7), ZZ(26)
-assert gcd(a, m) == 1
-u = inverse_mod(a, m)
-assert (a*u) % m == 1
-assert u == 15
-assert power_mod(3, 4, 7) == 4
+assert a*s + b*t == g
 ```
 
-Combine coprime and compatible non-coprime congruences.
+## Modular Operations
 
 ```python
-from sage.all import ZZ, crt, CRT_list, lcm
+from sage.all import *
 
-residues = [ZZ(2), ZZ(3), ZZ(2)]
-moduli = [ZZ(3), ZZ(5), ZZ(7)]
-r = CRT_list(residues, moduli)
-assert all(r % m == a for a, m in zip(residues, moduli))
-assert r % lcm(moduli) == 23
-assert crt(residues, moduli) % 105 == 23
+inverse_mod(7, 26)                # 15
+ZZ(7).inverse_mod(26)             # 15
+power_mod(3, 4, 7)                # 4
 
-r = crt(2, 8, 6, 9)
-assert r % 6 == 2 and r % 9 == 8
-assert r % lcm(6, 9) == 8
+x = Mod(10, 7)                    # 3 mod 7
+x.lift()                          # 3
+
+R = Zmod(7)
+a = R(3)
+b = R(5)
+
+a + b                             # 1
+a * b                             # 1
+a**2                              # 2
 ```
 
-## Explanation
+## Chinese Remainder Theorem
 
-For two positive moduli $m$ and $n$, the congruences $x \equiv a \pmod m$ and $x \equiv b \pmod n$ are compatible exactly when their residues agree modulo $\gcd(m,n)$. The solution is unique modulo $\operatorname{lcm}(m,n)$.
-An inverse of $a$ modulo $m$ exists exactly when $\gcd(a,m)=1$. From Bézout's relation $as+mt=1$, the inverse is represented by $s \bmod m$.
+```python
+from sage.all import *
+
+# x = 2 mod 3
+# x = 3 mod 5
+# x = 2 mod 7
+
+residues = [2, 3, 2]
+moduli = [3, 5, 7]
+
+x = crt(residues, moduli)         # 23
+x = CRT_list(residues, moduli)     # 23
+
+M = lcm(moduli)                   # 105
+
+# Compatible non-coprime moduli
+x = crt(2, 8, 6, 9)              # 8 mod 18
+```
+
+For non-coprime moduli, two congruences are compatible when:
+
+$$a \equiv b \pmod{\gcd(m,n)}$$
+
+The combined solution is unique modulo `lcm(m, n)`.
 
 ## Common Mistakes
 
-- `inverse_mod` raises for a nonunit. Check the GCD when a modulus is composite.
-- An integer residue carries no modulus. Use `Zmod` when subsequent operations must preserve the ring automatically.
-- CRT does not require pairwise coprime moduli if their residues are compatible. Incompatible congruences raise an error.
-- Do not compare a CRT output to an assumed representative without reducing modulo the combined modulus.
+- Modular inversion requires `gcd(a, m) == 1`.
+- Incompatible congruences cause CRT to raise an error.
+- For non-coprime moduli, the combined modulus is their LCM, not their product.
+- Ordinary integers do not retain their modulus.
+- Use `.lift()` or `int(x)` to extract an integer from a modular element.
 
 ## Related Topics
 
 - [Exact Integers and Rational Numbers](integers-and-rationals.md)
 - [Zmod and Modular Rings](../rings-and-fields/modular-rings.md)
 - [Primes and Factorization](primes-and-factorization.md)
-- [Python Arithmetic and Bitwise Operations](../../python/core/arithmetic-and-bitwise.md)
 
 ## Official References
 
-- [Sage arithmetic functions](https://doc.sagemath.org/html/en/reference/rings_standard/sage/arith/misc.html)
-- [Integer methods](https://doc.sagemath.org/html/en/reference/rings_standard/sage/rings/integer.html)
+- [Sage Arithmetic Functions](https://doc.sagemath.org/html/en/reference/rings_standard/sage/arith/misc.html)

@@ -1,82 +1,114 @@
 # Matrix and Vector Construction
 
-A Sage matrix or vector belongs to a space over an explicit coefficient ring. Use `ZZ` or `QQ` for exact integer and rational matrices, and a finite field for exact finite-field algebra.
+Sage matrices and vectors belong to spaces over a specified coefficient domain.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `matrix(K, rows), Matrix(K, rows)` | Construct a matrix over K from row lists. |
-| `matrix(K, nrows, ncols, entries)` | Construct from a flat row-major list of entries. |
-| `MatrixSpace(K, m, n)` | Construct a parent representing all m-by-n matrices over K. |
-| `vector(K, entries), VectorSpace(K, n)` | Construct a vector or ambient vector space over a field. |
-| `zero_matrix(K, m, n), identity_matrix(K, n)` | Construct zero or identity matrices. |
-| `diagonal_matrix(K, entries), block_matrix(blocks)` | Create a diagonal matrix or assemble compatible blocks. |
-| `A.nrows(), A.ncols(), A.dimensions(), A.base_ring()` | Inspect shape and coefficient ring. |
-| `A[i,j], A.row(i), A.column(j), A.rows()` | Index an entry, retrieve one row or column, or obtain row vectors. |
-| `A.transpose(), A.augment(B), A.stack(B)` | Transpose or concatenate matrices horizontally or vertically. |
-| `v.row(), v.column(), v.dot_product(w), v.outer_product(w)` | Convert vector orientation or compute scalar and outer products. |
+| `matrix(K, rows), Matrix(K, rows)` | Construct a matrix from row lists. |
+| `matrix(K, m, n, entries)` | Construct from a flat row-major list. |
+| `matrix(K, m, n)` | Construct a zero matrix. |
+| `matrix(K, m, n, lambda i, j: ...)` | Construct entries using a function. |
+| `vector(K, entries)` | Construct a vector. |
+| `MatrixSpace(K, m, n)` | Matrix space over K. |
+| `zero_matrix(K, m, n)` | Zero matrix. |
+| `identity_matrix(K, n)` | Identity matrix. |
+| `diagonal_matrix(K, entries)` | Diagonal matrix. |
+| `block_matrix(blocks)` | Assemble matrices from blocks. |
+| `A.nrows(), A.ncols(), A.dimensions()` | Matrix dimensions. |
+| `A[i,j], A.row(i), A.column(j)` | Access entries, rows, or columns. |
+| `A.rows(), A.columns(), A.list()` | Row vectors, column vectors, or flattened entries. |
+| `A.transpose(), A.T` | Transpose. |
+| `A.augment(B), A.stack(B)` | Horizontal or vertical concatenation. |
+| `v.dot_product(w), v.outer_product(w)` | Inner and outer products. |
 
-## Examples
-
-Construct and inspect exact matrices, and select rows or columns.
+## Matrix Construction
 
 ```python
-from sage.all import ZZ, QQ, matrix, vector, MatrixSpace
+from sage.all import *
 
-A = matrix(ZZ, [[1, 2, 3], [4, 5, 6]])
+A = matrix(ZZ, [[1, 2, 3],
+                [4, 5, 6]])
+
 B = matrix(ZZ, 2, 3, [1, 2, 3, 4, 5, 6])
-assert A == B and A.dimensions() == (2, 3)
-assert A.base_ring() is ZZ
-assert A[1, 2] == 6
-assert A.row(0) == vector(ZZ, [1, 2, 3])
-assert A.column(1) == vector(ZZ, [2, 5])
-assert A.transpose().dimensions() == (3, 2)
-assert A.stack(A).dimensions() == (4, 3)
-assert A.augment(A).dimensions() == (2, 6)
 
-M = MatrixSpace(QQ, 2, 2)
-assert M([[1, 0], [0, 1]]).parent() is M
+A == B                            # True
+
+# Initialize and assign entries
+C = matrix(ZZ, 2, 3)
+C[0, 1] = 5
+
+# Construct entries from their indices
+D = matrix(ZZ, 3, 3, lambda i, j: i + j)
+
+I = identity_matrix(ZZ, 3)
+Z = zero_matrix(ZZ, 3, 3)
+D = diagonal_matrix(ZZ, [1, 2, 3])
+
+B = block_matrix([[I, Z],
+                  [Z, D]])
 ```
 
-Distinguish linear multiplication from vector orientation and scalar products.
+## Indexing and Manipulation
 
 ```python
-from sage.all import QQ, matrix, vector, identity_matrix, diagonal_matrix
+A = matrix(ZZ, [[1, 2, 3],
+                [4, 5, 6]])
 
-A = matrix(QQ, [[1, 2], [3, 4]])
-v = vector(QQ, [5, 6])
-assert A*v == vector(QQ, [17, 39])
-assert v*A == vector(QQ, [23, 34])
-assert A*identity_matrix(QQ, 2) == A
-assert v.dot_product(v) == 61
-assert v.row().dimensions() == (1, 2)
-assert v.column().dimensions() == (2, 1)
-assert v.outer_product(v) == matrix(QQ, [[25, 30], [30, 36]])
-assert diagonal_matrix(QQ, [2, 3]).list() == [2, 0, 0, 3]
+A[1, 2]                           # 6
+A.row(0)                          # (1, 2, 3)
+A.column(1)                       # (2, 5)
+A[:, 1:]                          # Last two columns
+
+A.rows()                          # List of row vectors
+A.columns()                       # List of column vectors
+A.list()                          # [1, 2, 3, 4, 5, 6]
+
+A.dimensions()                    # (2, 3)
+A.base_ring()                     # Integer Ring
+
+A.T                               # 3-by-2 matrix
+A.augment(A)                      # 2-by-6 matrix
+A.stack(A)                        # 4-by-3 matrix
 ```
 
-## Explanation
+## Vectors
 
-When a matrix multiplies a vector on the right (`A*v`), the vector is interpreted as a column. When the vector multiplies on the left (`v*A`), it is interpreted as a row.
-For matrix products use `*` in Sage. For entrywise products, explicitly choose the operation intended by the mathematical problem.
+```python
+A = matrix(QQ, [[1, 2],
+                [3, 4]])
+
+v = vector(QQ, [5, 6])
+
+A * v                             # (17, 39)
+v * A                             # (23, 34)
+
+v.row()                           # 1-by-2 matrix
+v.column()                        # 2-by-1 matrix
+v.dot_product(v)                  # 61
+v.outer_product(v)                # 2-by-2 matrix
+list(v)                           # [5, 6]
+```
 
 ## Common Mistakes
 
-- A Sage matrix stores an explicit base ring. Matrix products can change the coefficient parent if Sage finds a common domain.
-- Flat input fills the matrix by rows. Provide the intended dimensions to avoid accidental reshaping.
-- Indexing starts at zero. A slice returns a submatrix, while `.row()` and `.column()` expose vector objects.
-- Do not assume an inferred parent is exact. Use `QQ` or `ZZ` explicitly when constructing objects from exact coefficients.
+- Specify the coefficient domain explicitly.
+- Flat matrix input is filled in row-major order.
+- Sage indexing starts at zero.
+- `A * v` treats v as a column vector.
+- `v * A` treats v as a row vector.
+- `A.augment(B)` requires equal row counts.
+- `A.stack(B)` requires equal column counts.
 
 ## Related Topics
 
 - [Matrix Operations and Echelon Form](matrix-operations.md)
 - [Solving Linear Systems](linear-systems.md)
 - [Kernels and Vector Spaces](kernels-and-vector-spaces.md)
-- [NumPy Arrays](../../python/third-party/numpy.md)
 
 ## Official References
 
-- [Matrix constructor](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/constructor.html)
-- [Matrix space](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/matrix_space.html)
-- [Vector elements](https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_module_element.html)
+- [Matrix Constructor](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/constructor.html)
+- [Matrix Space](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/matrix_space.html)
+- [Vector Elements](https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_module_element.html)

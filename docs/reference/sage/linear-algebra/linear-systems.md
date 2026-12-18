@@ -1,78 +1,104 @@
 # Solving Linear Systems
 
-Sage solves linear equations over exact coefficient fields directly. Choose whether the unknown multiplies the matrix from the right or left, and verify the equation in the intended domain.
+Sage solves linear systems directly over exact coefficient fields.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `A.solve_right(b)` | Find x satisfying A*x == b. A vector right-hand side produces a vector. |
-| `A.solve_left(b)` | Find x satisfying x*A == b. |
-| `A.solve_right(B)` | Solve A*X == B for a matrix of right-hand sides. |
-| `A.solve_right(b, check=True)` | Request a solution with consistency checking enabled. |
-| `A.augment(b.column()).rank()` | Inspect the rank of the augmented matrix for a vector RHS. |
-| `A.right_kernel()` | Find homogeneous solutions of A*x == 0. |
-| `A.left_kernel()` | Find homogeneous solutions of x*A == 0. |
+| `A.solve_right(b)` | Solve A*x = b. |
+| `A.solve_left(b)` | Solve x*A = b. |
+| `A.solve_right(B)` | Solve A*X = B for multiple right-hand sides. |
+| `A.solve_left(B)` | Solve X*A = B for multiple right-hand sides. |
+| `A.solve_right(b, check=True)` | Solve with consistency checking. |
+| `A.augment(b.column())` | Construct the augmented matrix [A\|b]. |
+| `A.right_kernel()` | Homogeneous solution space of A*x = 0. |
+| `A.rank()` | Rank of the coefficient matrix. |
 
-## Examples
-
-Solve a square exact system without explicitly constructing an inverse.
+## Square Linear Systems
 
 ```python
-from sage.all import QQ, matrix, vector
+from sage.all import *
 
-A = matrix(QQ, [[2, 1], [1, 3]])
+A = matrix(QQ, [[2, 1],
+                [1, 3]])
+
 b = vector(QQ, [5, 7])
-x = A.solve_right(b)
-assert x == vector(QQ, [QQ(8)/5, QQ(9)/5])
-assert A*x == b
 
-row = vector(QQ, [4, 1])
-y = A.solve_left(row)
-assert y*A == row
+x = A.solve_right(b)              # (8/5, 9/5)
+assert A * x == b
 
-B = matrix(QQ, [[5, 2], [7, 1]])
-X = A.solve_right(B)
-assert A*X == B
+# Left-sided equation
+b = vector(QQ, [4, 1])
+x = A.solve_left(b)               # (11/5, -2/5)
+assert x * A == b
 ```
 
-Solve a rectangular consistent system over a finite field.
+## Multiple Right-Hand Sides
 
 ```python
-from sage.all import GF, matrix, vector
+B = matrix(QQ, [[5, 2],
+                [7, 1]])
 
-K = GF(7)
-A = matrix(K, [[1, 2, 3], [0, 1, 1]])
-b = vector(K, [1, 4])
-particular = A.solve_right(b)
-assert A*particular == b
-kernel = A.right_kernel()
-assert kernel.dimension() == A.ncols() - A.rank()
-alternative = particular + kernel.basis()[0]
-assert alternative != particular
-assert A*alternative == b
+X = A.solve_right(B)
+assert A * X == B
 ```
 
-## Explanation
+## Rectangular Linear Systems
 
-For a linear map over a field, consistency of $Ax=b$ is equivalent to equality of the ranks of $A$ and its augmented matrix $[A\mid b]$. If consistent, a particular solution plus any vector in the right kernel gives another solution.
-A system over the integers can have rational solutions that do not lie in `ZZ`. Integer solvability is a stricter question than ordinary linear solvability over `QQ`.
+```python
+from sage.all import *
+
+F = GF(7)
+
+A = matrix(F, [[1, 2, 3],
+               [0, 1, 1]])
+
+b = vector(F, [1, 4])
+
+x = A.solve_right(b)
+assert A * x == b
+
+# Homogeneous solution space
+K = A.right_kernel()
+K.dimension()                     # 1
+```
+
+## Consistency and Uniqueness
+
+For a matrix A over a field:
+
+```python
+# Is the system consistent?
+consistent = A.rank() == A.augment(b.column()).rank()
+
+# Is the solution unique, assuming consistency?
+unique = A.rank() == A.ncols()
+```
+
+A consistent system has solution set:
+
+$$x = x_0 + v,\qquad v \in \ker(A)$$
+
+Here, x0 is one particular solution and the kernel is the right kernel.
 
 ## Common Mistakes
 
-- Use `solve_right` for the equation `A*x=b` and `solve_left` for `x*A=b`. Swapping directions changes the dimensions required of the right-hand side.
-- A rectangular or singular system may have many solutions. `solve_right` returns one solution when supported, so verify the equation rather than expecting a particular free-variable assignment.
-- An inconsistent system raises an error when checking is enabled. Handle it explicitly if inconsistency is an expected mathematical outcome.
-- Do not solve a system by numerical inversion when exact linear algebra or direct solving is appropriate.
+- `solve_right()` solves A*x = b.
+- `solve_left()` solves x*A = b.
+- A singular or rectangular system may have multiple solutions.
+- `solve_right()` returns one solution, not the complete solution space.
+- Inconsistent exact systems may raise `ValueError`.
+- Solving over ZZ can produce rational solutions; integer solvability is a separate problem.
+- Prefer direct solving over explicitly computing a matrix inverse.
 
 ## Related Topics
 
 - [Matrix and Vector Construction](matrices-and-vectors.md)
 - [Matrix Operations and Echelon Form](matrix-operations.md)
 - [Kernels and Vector Spaces](kernels-and-vector-spaces.md)
-- [Finite Fields and Extensions](../rings-and-fields/finite-fields.md)
 
 ## Official References
 
-- [Sage matrix methods including solve_right](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/matrix2.html)
-- [Linear algebra constructions](https://doc.sagemath.org/html/en/constructions/linear_algebra.html)
+- [Sage Matrix Methods](https://doc.sagemath.org/html/en/reference/matrices/sage/matrix/matrix2.html)
+- [Linear Algebra Constructions](https://doc.sagemath.org/html/en/constructions/linear_algebra.html)

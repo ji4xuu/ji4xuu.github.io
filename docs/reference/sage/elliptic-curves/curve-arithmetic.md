@@ -1,81 +1,116 @@
 # Elliptic Curves and Algebraic Point Operations
 
-An elliptic curve over a field is a nonsingular projective curve with a distinguished identity point. Sage constructs Weierstrass models and represents curve points as elements of an additive group. The coefficients and point arithmetic belong to the specified base field.
+An elliptic curve is a nonsingular projective curve of genus one with a distinguished rational point. Sage represents its points as elements of an additive group.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `EllipticCurve(K, [a,b])` | Construct the short Weierstrass model y² = x³ + a*x + b over a suitable field. |
-| `EllipticCurve(K, [a1,a2,a3,a4,a6])` | Construct a general Weierstrass equation. |
-| `E.base_ring(), E.a_invariants(), E.discriminant()` | Inspect the coefficient field, model coefficients, and discriminant. |
-| `E.j_invariant(), E.is_on_curve(x,y)` | Compute the j-invariant or test affine point membership. |
-| `E(x,y), E(0)` | Construct an affine point or the group identity at infinity. |
-| `P.parent(), P.xy(), P.is_zero()` | Inspect curve parent, retrieve affine coordinates of a nonidentity point, or test the identity. |
-| `P + Q, -P, P - Q, n*P` | Add, negate, subtract, and multiply a curve point by an integer. |
-| `E.cardinality(), P.order()` | Compute finite-field curve size and an element's group order where supported. |
+| `EllipticCurve(K, [a, b])` | Short Weierstrass curve over K. |
+| `EllipticCurve(K, [a1,a2,a3,a4,a6])` | General Weierstrass curve. |
+| `E.base_ring(), E.a_invariants()` | Base field and coefficients. |
+| `E.discriminant(), E.j_invariant()` | Curve invariants. |
+| `E.is_on_curve(x, y)` | Test affine point membership. |
+| `E.is_x_coord(x)` | Test whether x is a valid affine x-coordinate. |
+| `E(x, y), E([x, y])` | Construct an affine point. |
+| `E.lift_x(x)` | Construct a point with the specified x-coordinate. |
+| `E.lift_x(x, all=True)` | Return all points with the specified x-coordinate. |
+| `E(0)` | Point at infinity. |
+| `P.curve(), P.parent()` | Inspect curve and point parent. |
+| `P.xy()` | Retrieve affine coordinates. |
+| `P.is_zero()` | Test whether P is the identity. |
+| `P + Q, P - Q, -P` | Point addition, subtraction, and negation. |
+| `n*P` | Integer scalar multiplication. |
+| `E.cardinality(), P.order()` | Finite-field curve cardinality and point order. |
 
-## Examples
-
-Construct an exact rational curve and double a point.
+## Curve Construction
 
 ```python
-from sage.all import QQ, EllipticCurve
+from sage.all import *
 
 E = EllipticCurve(QQ, [-1, 1])
-assert E.base_ring() is QQ
-assert E.discriminant() != 0
-assert E.a_invariants() == (0, 0, 0, -1, 1)
-assert E.is_on_curve(0, 1)
 
-P = E(0, 1)
-O = E(0)
-assert P.xy() == (0, 1)
-assert O.is_zero()
-assert P + O == P
-assert P + (-P) == O
-assert 2*P == E(QQ(1)/4, -QQ(7)/8)
+E.base_ring()                     # Rational Field
+E.a_invariants()                  # (0, 0, 0, -1, 1)
+E.is_on_curve(0, 1)               # True
+
+# Equivalent construction
+E = EllipticCurve(QQ, [0, 0, 0, -1, 1])
 ```
 
-Work with a small finite field curve and verify additive group identities.
+## Point Construction
 
 ```python
-from sage.all import GF, EllipticCurve
+P = E(0, 1)
+O = E(0)
+
+P.xy()                            # (0, 1)
+P.curve()                         # E
+P.is_zero()                       # False
+O.is_zero()                       # True
+
+E.is_x_coord(QQ(0))               # True
+
+points = E.lift_x(QQ(0), all=True)
+# Points (0, 1) and (0, -1)
+```
+
+## Point Arithmetic
+
+```python
+P = E(0, 1)
+Q = 2*P
+
+P + Q                             # 3*P
+P - Q                             # -P
+-P                                # (0 : -1 : 1)
+
+Q.xy()                            # (1/4, -7/8)
+
+assert P + O == P
+assert P + (-P) == O
+assert 0*P == O
+```
+
+## Curves over Finite Fields
+
+```python
+from sage.all import *
 
 F = GF(5)
 E = EllipticCurve(F, [1, 1])
+
 P = E(0, 1)
 O = E(0)
-assert E.base_ring() is F
-assert E.discriminant() != 0
-assert E.cardinality() == 9
-assert 2*P == E(4, 2)
-assert 3*P == P + 2*P
-assert P.order() == 9
+
+2*P                               # (4 : 2 : 1)
+E.cardinality()                   # 9
+P.order()                         # 9
+
 assert 9*P == O
-assert E.cardinality() % P.order() == 0
 ```
-
-## Explanation
-
-For fields of characteristic different from 2 and 3, the short Weierstrass form is nonsingular when $4a^3+27b^2\ne 0$ in the field. The five-coefficient form is more general and also covers models used in small characteristic.
-A curve point represents a projective point. The identity has no affine coordinate pair, so use `P.is_zero()` before accessing `.xy()` when the point may be at infinity.
 
 ## Common Mistakes
 
-- A point's coordinates belong to the curve's base field, and addition requires compatible curve parents.
-- Do not treat affine coordinate pairs as vectors for curve addition. Use point objects and their group operations.
-- The curve's finite-field cardinality and the order of an individual point are different quantities. An element order divides the finite group cardinality.
-- Nonsingularity is essential. Construct the intended curve over its actual field and inspect its discriminant.
+- Elliptic curve points are not ordinary coordinate vectors.
+- Point operations require compatible curve domains.
+- Scalar multiplication uses `n*P`, not `P**n`.
+- `E.is_x_coord(x)` does not identify a unique point.
+- `E.lift_x(x)` raises an error if no suitable point exists.
+- `E.lift_x(x, all=True)` returns an empty list if no point exists over the requested base field.
+- The point at infinity has no affine coordinate pair.
+- Curve cardinality and point order are different quantities.
+- The curve must be nonsingular over its actual base field.
 
 ## Related Topics
 
+- [Elliptic Curve Coordinate Systems](coordinate-systems.md)
+- [Elliptic Curve Properties](curve-properties.md)
+- [Elliptic Curve Models](curve-models.md)
 - [Finite Fields and Extensions](../rings-and-fields/finite-fields.md)
-- [Groups and Group Operations](../abstract-algebra/groups.md)
-- [The Integer Ring and Rational Field](../rings-and-fields/base-rings.md)
 
 ## Official References
 
-- [Elliptic curve constructor](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/constructor.html)
-- [Elliptic curve points](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_point.html)
-- [Curves over finite fields](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_finite_field.html)
+- [Elliptic Curve Constructor](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/constructor.html)
+- [Elliptic Curve Points](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_point.html)
+- [Generic Elliptic Curves](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_generic.html)

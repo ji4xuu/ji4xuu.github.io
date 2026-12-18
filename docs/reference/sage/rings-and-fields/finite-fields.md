@@ -1,82 +1,119 @@
 # Finite Fields and Extensions
 
-Finite fields have prime-power order $q=p^d$. Sage constructs prime fields with `GF(p)` and extensions by adjoining a root of an irreducible polynomial over the prime field. Field elements retain their parent and support exact arithmetic.
+A finite field has order `q = p**d`, where p is prime. Extension fields can be constructed using an irreducible polynomial over GF(p).
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `GF(p), GF(p**d, name='a')` | Construct the field with p or a prime-power number of elements. |
-| `GF(p**d, name='a', modulus=f)` | Specify an irreducible degree-d defining polynomial over GF(p). |
-| `F.<a> = GF(p^d, modulus=f)` | Sage preparser syntax for naming the field generator and binding it to `a`. |
-| `F.order(), F.characteristic(), F.degree()` | Inspect field size, characteristic, and extension degree. |
-| `F.gen(), F.gens(), F.modulus()` | Return a distinguished generator, the generator tuple, and the defining polynomial. |
-| `F.prime_subfield()` | Return the prime field inside F. |
-| `F.primitive_element()` | Return a generator of the nonzero multiplicative group. |
-| `a.polynomial(), a.trace(), a.norm()` | Represent an extension element as a polynomial or compute trace and norm to the prime field. |
-| `a.multiplicative_order(), ~a` | Compute the multiplicative order or inverse of a nonzero element. |
-| `F(a), list(F)` | Coerce values into F or enumerate elements of a small finite field. |
+| `GF(p)` | Prime field of order p. |
+| `GF(p**d, name='a')` | Extension field of degree d. |
+| `GF(p**d, name='a', modulus=f)` | Extension with specified defining polynomial. |
+| `F.order(), F.cardinality()` | Number of field elements. |
+| `F.characteristic(), F.degree()` | Characteristic and extension degree. |
+| `F.gen(), F.gens()` | Distinguished field generator(s). |
+| `F.modulus()` | Defining polynomial. |
+| `F.prime_subfield()` | Prime subfield. |
+| `F.primitive_element()` | Multiplicative group generator. |
+| `F.random_element()` | Random field element. |
+| `a.polynomial()` | Polynomial representation. |
+| `a.trace(), a.norm()` | Trace and norm to the prime field. |
+| `a.multiplicative_order()` | Multiplicative order of a nonzero element. |
+| `~a, a**(-1)` | Multiplicative inverse. |
+| `F.from_integer(n), a.to_integer()` | Convert between integer encoding and field element. |
+| `list(F)` | Enumerate elements of a small field. |
 
-## Examples
-
-Compute in a prime field.
+## Prime Fields
 
 ```python
-from sage.all import GF
+from sage.all import *
 
 F = GF(11)
-assert F.order() == 11
-assert F.degree() == 1
-assert F(14) == F(3)
-assert F(3) / F(2) == F(7)
-assert F(5).multiplicative_order() == 5
-assert len(list(F)) == 11
+
+a = F(3)
+b = F(2)
+
+a + b                             # 5
+a * b                             # 6
+a / b                             # 7
+a**2                              # 9
+~b                                # 6
+
+F(14)                             # 3
+F.order()                         # 11
+F.characteristic()                # 11
+F.degree()                        # 1
 ```
 
-Define an extension with an explicit irreducible polynomial and inspect the resulting basis.
+## Extension Fields
 
 ```python
-from sage.all import GF, PolynomialRing, Zmod
+from sage.all import *
 
-P = PolynomialRing(GF(3), "t")
-t = P.gen()
-f = t**2 + 1
+# Automatically selected irreducible polynomial
+F = GF(3**2, name="a")
+a = F.gen()
+
+# Explicit irreducible polynomial
+R = PolynomialRing(GF(3), "x")
+x = R.gen()
+f = x**2 + 1
+
 assert f.is_irreducible()
 
 F = GF(3**2, name="a", modulus=f)
 a = F.gen()
-assert F.order() == 9 and F.characteristic() == 3
-assert F.degree() == 2
-assert F.prime_subfield() == GF(3)
-assert a**2 + 1 == 0
-assert a.polynomial().list() == [0, 1]
-assert (1 + a).polynomial().list() == [1, 1]
-assert a.trace() == 0 and a.norm() == 1
-assert a.multiplicative_order() == 4
-assert F.primitive_element().multiplicative_order() == 8
-assert not Zmod(9).is_field()
+
+F.order()                         # 9
+F.characteristic()                # 3
+F.degree()                        # 2
+F.modulus()                       # x^2 + 1
+F.prime_subfield()                # GF(3)
+
+a**2                              # 2
+a.trace()                         # 0
+a.norm()                          # 1
+a.multiplicative_order()          # 4
+
+g = F.primitive_element()
+g.multiplicative_order()          # 8
 ```
 
-## Explanation
+## Element Representation
 
-In the constructed field, elements are represented by polynomials of degree below two with coefficients in $\mathbb{F}_3$, reduced using $a^2=-1$. The chosen element `a` generates the field as an extension of its prime subfield.
-A field generator defines the extension. A generator of the multiplicative group has order $q-1$ and may be a different element.
+```python
+b = 1 + a
+
+b.polynomial()                    # x + 1
+b.polynomial().list()             # [1, 1]
+
+F(3)                              # 0
+F.from_integer(3)                 # a
+F.from_integer(4)                 # a + 1
+
+a.to_integer()                    # 3
+b.to_integer()                    # 4
+```
 
 ## Common Mistakes
 
-- `GF(n)` requires n to be a prime power. A residue ring of the same cardinality can contain zero divisors and be algebraically different.
-- An explicitly provided modulus must be irreducible over the intended prime field and have the required degree.
-- For reproducible coordinates across programs, specify the modulus and generator convention. Equal field sizes alone do not determine how representations correspond.
-- Enumerating `list(F)` is practical only for very small fields. Its length grows as the field order.
+- `GF(n)` requires n to be a prime power.
+- `GF(p**d)` and `Zmod(p**d)` are different when d > 1.
+- The defining polynomial must be irreducible and have degree d.
+- `F.gen()` is not necessarily a multiplicative generator.
+- `F.primitive_element()` has multiplicative order `F.order() - 1`.
+- `F(n)` embeds an integer into the prime subfield; `F.from_integer(n)` interprets its base-p digits as polynomial coefficients.
+- Specify the defining polynomial when reproducible element representations are required.
+- Avoid enumerating large finite fields.
 
 ## Related Topics
 
 - [Zmod and Modular Rings](modular-rings.md)
 - [Polynomial Ring Construction](../polynomials/polynomial-rings.md)
 - [Changing Coefficient Domains](../polynomials/coefficient-domains.md)
-- [Elliptic Curves](../elliptic-curves/curve-arithmetic.md)
 
 ## Official References
 
-- [Finite field constructor](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_constructor.html)
-- [Finite field elements](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/element_base.html)
+- [Finite Field Constructor](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_constructor.html)
+- [Finite Field Methods](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_base.html)
+- [Finite Field Elements](https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/element_base.html)
