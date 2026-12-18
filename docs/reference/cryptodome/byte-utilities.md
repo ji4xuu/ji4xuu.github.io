@@ -1,66 +1,85 @@
 # Byte Utilities
 
-`Crypto.Util.strxor` performs bytewise XOR on equal-length buffers. `Crypto.Util.Padding` adds and removes block padding according to an explicit convention. Use Python's built-in bytes methods for ordinary encoding and decoding.
+PyCryptodome provides bytewise XOR and block padding utilities.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `strxor(term1, term2, output=None)` | XOR two equal-length bytes-like inputs. Return bytes when output is omitted. |
-| `strxor_c(term, c, output=None)` | XOR each input byte with c in the range 0–255. |
-| `output=bytearray(n)` | Write into a writable buffer of matching length. The XOR function returns `None`. |
-| `pad(data, block_size, style='pkcs7')` | Pad bytes to a multiple of the positive block size. |
-| `unpad(padded_data, block_size, style='pkcs7')` | Remove valid padding. Invalid padding raises `ValueError`. |
-| `style='pkcs7', 'x923', 'iso7816'` | Select an explicit supported padding format. |
-| `data.hex(), bytes.fromhex(text)` | Convert binary values to hexadecimal text and back using Python's native API. |
+| `strxor(a, b)` | XOR two equal-length byte strings. |
+| `strxor_c(data, c)` | XOR each byte with a constant integer c. |
+| `strxor(a, b, output=buf)` | Write the XOR result into a writable buffer. |
+| `pad(data, block_size)` | Apply PKCS#7 padding. |
+| `unpad(data, block_size)` | Remove PKCS#7 padding. |
+| `style="pkcs7"` | PKCS#7 padding. |
+| `style="x923"` | ANSI X9.23 padding. |
+| `style="iso7816"` | ISO/IEC 7816-4 padding. |
 
-## Examples
-
-### Bytewise XOR
+## Bytewise XOR
 
 ```python
 from Crypto.Util.strxor import strxor, strxor_c
 
-left = bytes.fromhex("0f0f")
-right = bytes.fromhex("f0f0")
-assert strxor(left, right).hex() == "ffff"
-assert strxor_c(bytes.fromhex("00ff"), 0x55).hex() == "55aa"
+a = bytes.fromhex("0f0f")
+b = bytes.fromhex("f0f0")
 
-out = bytearray(2)
-assert strxor(left, right, output=out) is None
-assert out.hex() == "ffff"
+strxor(a, b)                      # b'\xff\xff'
+strxor(a, b).hex()                # 'ffff'
+
+strxor_c(b"\x00\xff", 0x55)       # b'\x55\xaa'
+
+buf = bytearray(2)
+strxor(a, b, output=buf)
 ```
 
-### Pad and unpad
+## Padding and Unpadding
 
 ```python
 from Crypto.Util.Padding import pad, unpad
 
 data = b"abc"
-padded = pad(data, 8)  # synthetic block-size example
-assert padded == data + bytes([5]) * 5
-assert unpad(padded, 8) == data
-assert pad(data, 8, style="x923") == data + bytes([0, 0, 0, 0, 5])
-assert pad(data, 8, style="iso7816") == data + bytes([128, 0, 0, 0, 0])
-assert len(pad(b"abcdefgh", 8)) == 16  # full additional block
+
+padded = pad(data, 8)
+
+print(padded.hex())               # 6162630505050505
+unpad(padded, 8)                  # b'abc'
+
+# AES block size
+padded = pad(data, 16)
+assert len(padded) == 16
+```
+
+## Padding Styles
+
+```python
+data = b"abc"
+
+pad(data, 8, style="pkcs7").hex()   # 6162630505050505
+pad(data, 8, style="x923").hex()    # 6162630000000005
+pad(data, 8, style="iso7816").hex() # 6162638000000000
+
+len(pad(b"abcdefgh", 8))           # 16
 ```
 
 ## Common Mistakes
 
-- `strxor` requires equal-length input buffers. Ordinary byte slicing and concatenation remain Python operations.
-- Block size is measured in bytes. AES has a 16-byte block size regardless of key size.
-- Padding and unpadding must use the same block size and style. Block-aligned input still receives a full padding block.
-- Authenticated stream-style modes such as AES-GCM accept arbitrary plaintext lengths without block padding. Padding alone provides no authentication.
+- `strxor()` requires equal-length inputs.
+- `strxor_c()` requires an integer between 0 and 255.
+- When `output` is provided, `strxor()` returns None.
+- Block size is measured in bytes, not bits.
+- AES block size is always 16 bytes, regardless of key length.
+- Block-aligned plaintext receives a full additional padding block.
+- Padding and unpadding must use the same style and block size.
+- Invalid padding raises ValueError.
+- Padding does not provide authentication.
+- AES-GCM does not require block padding.
 
 ## Related Topics
 
 - [Number Utilities](number-utilities.md)
 - [Symmetric Ciphers](symmetric-ciphers.md)
 - [Strings and Bytes](../python/core/strings-and-bytes.md)
-- [binascii](../python/standard-library/encoding-and-binary-data/binascii.md)
 
 ## Official References
 
-- [Crypto.Util.Padding and strxor](https://www.pycryptodome.org/src/util/util)
-- [Padding in 3.23.0](https://github.com/Legrandin/pycryptodome/blob/v3.23.0/lib/Crypto/Util/Padding.py)
-- [strxor in 3.23.0](https://github.com/Legrandin/pycryptodome/blob/v3.23.0/lib/Crypto/Util/strxor.py)
+- [Crypto.Util Reference](https://www.pycryptodome.org/src/util/util)

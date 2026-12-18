@@ -1,54 +1,77 @@
 # Number Utilities
 
-`Crypto.Util.number` works with native Python integers and unsigned byte representations. It provides convenient exact-integer operations and basic number-theoretic functions used alongside SageMath and Python's built-in arithmetic.
+Crypto.Util.number provides integer and byte conversions, modular arithmetic, and basic number-theoretic functions.
 
 ## Quick Reference
 
-| Syntax or API | Result and behavior |
+| Syntax or API | Result |
 | --- | --- |
-| `bytes_to_long(data)` | Interpret a byte string as an unsigned big-endian integer. |
-| `long_to_bytes(n, blocksize=0)` | Serialize a nonnegative integer in big-endian order. A positive block size pads the length to a multiple of that size. |
-| `size(n)` | Return the significant bit length of a nonnegative integer. |
-| `ceil_div(n, d)` | Perform exact upward-rounded integer division for positive divisor d. |
-| `GCD(*integers)` | Return the greatest common divisor. |
-| `inverse(u, v)` | Return the modular inverse of u modulo positive v when it exists. |
-| `isPrime(n, false_positive_prob=1e-6)` | Test primality using the library's probable-prime testing routines. |
-| `getPrime(nbits)` | Generate a prime with the requested bit length. See Randomness for random input generation. |
+| `bytes_to_long(data)` | Unsigned big-endian bytes to integer. |
+| `long_to_bytes(n)` | Nonnegative integer to big-endian bytes. |
+| `long_to_bytes(n, blocksize=k)` | Pad byte length to a multiple of k. |
+| `size(n)` | Significant integer bit length. |
+| `ceil_div(n,d)` | Ceiling of integer division. |
+| `GCD(a,b)` | Greatest common divisor. |
+| `inverse(a,m)` | Modular inverse. |
+| `isPrime(n)` | Probable-prime test. |
+| `getPrime(nbits)` | Generate a prime of the specified bit length. |
 
-## Examples
-
-### Integer and byte conversion
+## Integer and Byte Conversions
 
 ```python
-from Crypto.Util.number import bytes_to_long, long_to_bytes, size
+from Crypto.Util.number import *
 
-assert bytes_to_long(bytes.fromhex("001234")) == 4660
-assert long_to_bytes(4660) == bytes.fromhex("1234")
-assert long_to_bytes(4660, blocksize=4).hex() == "00001234"
-assert long_to_bytes(256, blocksize=1).hex() == "0100"  # two bytes
-assert size(255) == 8
-assert size(256) == 9
+data = bytes.fromhex("001234")
+
+n = bytes_to_long(data)           # 4660
+long_to_bytes(n).hex()            # '1234'
+long_to_bytes(n, 4).hex()         # '00001234'
+
+long_to_bytes(256).hex()          # '0100'
+long_to_bytes(256, 1).hex()       # '0100'
+
+size(255)                         # 8
+size(256)                         # 9
 ```
 
-### Exact arithmetic
+## Native Python Equivalents
 
 ```python
-from Crypto.Util.number import GCD, inverse, ceil_div, isPrime
+n = 0x1234
 
-assert GCD(84, 30) == 6
-assert ceil_div(17, 8) == 3
-assert inverse(3, 11) == 4
-assert (3 * inverse(3, 11)) % 11 == 1
-assert isPrime(97) is True
-assert not isPrime(91)  # 7 * 13
+int.from_bytes(b"\x12\x34", "big") # 4660
+n.to_bytes(2, "big")              # b'\x12\x34'
+n.to_bytes(4, "big")              # b'\x00\x00\x12\x34'
+
+n.bit_length()                    # 13
+```
+
+## Number-Theoretic Operations
+
+```python
+from Crypto.Util.number import *
+
+GCD(84, 30)                       # 6
+ceil_div(17, 8)                   # 3
+inverse(3, 11)                    # 4
+
+isPrime(97)                       # True
+isPrime(91)                       # False
+
+p = getPrime(8)
+assert p.bit_length() == 8
 ```
 
 ## Common Mistakes
 
-- `bytes_to_long` discards leading-zero width. Store that width separately when it is part of a binary format.
-- A `blocksize` argument rounds the output length up to a multiple. Use Python's `int.to_bytes(length, 'big')` when the byte width must be exact.
-- These conversions use unsigned big-endian representation. Python's built-in integer conversions cover signed values and little-endian formats.
-- `inverse` raises `ValueError` when the inverse does not exist. Large-input probable-prime testing should be distinguished from proven primality.
+- Byte conversions use unsigned big-endian representation.
+- Leading zero bytes are lost when converting to an integer.
+- `long_to_bytes(n, k)` produces a length that is a multiple of k, not necessarily exactly k.
+- Use `int.to_bytes(length, "big")` for an exact byte width.
+- Bit length is not byte length.
+- Modular inversion requires coprimality.
+- `inverse()` raises ValueError when no inverse exists.
+- Probable primality is different from proven primality.
 
 ## Related Topics
 
@@ -60,5 +83,4 @@ assert not isPrime(91)  # 7 * 13
 
 ## Official References
 
-- [Crypto.Util reference](https://www.pycryptodome.org/src/util/util#module-Crypto.Util.number)
-- [Number utilities in 3.23.0](https://github.com/Legrandin/pycryptodome/blob/v3.23.0/lib/Crypto/Util/number.py)
+- [Crypto.Util.number Reference](https://www.pycryptodome.org/src/util/util#module-Crypto.Util.number)
