@@ -24,7 +24,7 @@ The local `cry` environment provides Python 3.12 and SageMath 10.9. If Python 3.
 - To add a category, create a subdirectory such as `docs/reference/rust/` and give it an `index.md` with a heading such as `# Rust`.
 - Link to other pages with relative Markdown links, for example `[Python](../reference/python/index.md)` from a cookbook page.
 
-MkDocs discovers Markdown files under `docs/` automatically. The sidebar groups them by folder and sorts entries by path, with `index.md` first in each folder. Page headings supply the page titles and table of contents. See the [MkDocs navigation documentation](https://www.mkdocs.org/user-guide/configuration/#nav).
+MkDocs discovers Markdown files under `docs/` automatically. By default, the sidebar groups them by folder and sorts entries by path, with `index.md` first in each folder. The SageMath category order is defined in `docs/reference/sage/.nav.yml` using [Awesome Nav](https://lukasgeiter.github.io/mkdocs-awesome-nav/features/nav/), with `append_unmatched: true` to include new pages and categories automatically. Page headings supply the page titles and table of contents.
 
 ## Write code and math
 

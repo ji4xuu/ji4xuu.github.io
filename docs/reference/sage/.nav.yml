@@ -1,0 +1,12 @@
+append_unmatched: true
+nav:
+  - index.md
+  - fundamentals
+  - number-theory
+  - rings-and-fields
+  - polynomials
+  - linear-algebra
+  - abstract-algebra
+  - computational-algebra
+  - lattices
+  - elliptic-curves
